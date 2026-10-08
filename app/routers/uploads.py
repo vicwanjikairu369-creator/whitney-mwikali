@@ -15,6 +15,7 @@ ALLOWED = {
 
 MAX_SIZE = 25 * 1024 * 1024  # 25 MB
 
+
 @router.post("")
 async def upload(file: UploadFile = File(...), _=Depends(require_owner)):
     if file.content_type not in ALLOWED:
@@ -24,5 +25,14 @@ async def upload(file: UploadFile = File(...), _=Depends(require_owner)):
     if len(contents) > MAX_SIZE:
         raise HTTPException(413, f"File too large (max {MAX_SIZE // (1024*1024)} MB)")
 
-    result = upload_file(contents, file.filename or "file", file.content_type)
-    return {"url": result["url"], "key": result["key"], "size": len(contents), "storage": result["storage"]}
+    try:
+        result = upload_file(contents, file.filename or "file", file.content_type)
+    except RuntimeError as e:
+        raise HTTPException(500, str(e))
+
+    return {
+        "url": result["url"],
+        "key": result["key"],
+        "size": len(contents),
+        "storage": result["storage"],
+    }

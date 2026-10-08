@@ -1,15 +1,20 @@
 """
-Cloudflare R2 storage helper. Uses the S3-compatible API via boto3.
-Falls back to local disk if R2 is not configured (for local dev).
+Cloudflare R2 storage helper — uses the S3-compatible API via boto3.
+No local filesystem writes (Vercel-safe).
 """
+
 import uuid
 from pathlib import Path
+
 import boto3
 from botocore.config import Config
+
 from .config import settings
+
 
 def _r2_enabled() -> bool:
     return bool(settings.r2_access_key_id and settings.r2_endpoint and settings.r2_bucket)
+
 
 def _client():
     return boto3.client(
@@ -21,31 +26,38 @@ def _client():
         region_name="auto",
     )
 
+
 def upload_file(file_bytes: bytes, original_filename: str, content_type: str) -> dict:
-    """
-    Uploads a file. If R2 is configured, uploads there.
-    Otherwise falls back to local `uploads/` folder.
-    Returns { url, key, storage }.
-    """
+    """Upload to Cloudflare R2. Raises if R2 is not configured."""
+    if not _r2_enabled():
+        raise RuntimeError(
+            "Cloudflare R2 is not configured. "
+            "Set R2_ACCESS_KEY_ID, R2_ENDPOINT, and R2_BUCKET in your environment."
+        )
+
     ext = Path(original_filename or "").suffix.lower() or ".bin"
     key = f"uploads/{uuid.uuid4().hex}{ext}"
 
-    if _r2_enabled():
-        client = _client()
-        client.put_object(
-            Bucket=settings.r2_bucket,
-            Key=key,
-            Body=file_bytes,
-            ContentType=content_type,
-        )
-        base = settings.r2_public_url.rstrip("/")
-        url = f"{base}/{key}" if base else f"{settings.r2_endpoint.rstrip('/')}/{settings.r2_bucket}/{key}"
-        return {"url": url, "key": key, "storage": "r2"}
+    client = _client()
+    client.put_object(
+        Bucket=settings.r2_bucket,
+        Key=key,
+        Body=file_bytes,
+        ContentType=content_type,
+    )
 
-    # --- Fallback: local disk (development) ---
-    local_dir = Path(settings.upload_dir)
-    local_dir.mkdir(exist_ok=True, parents=True)
-    local_name = key.split("/")[-1]
-    local_path = local_dir / local_name
-    local_path.write_bytes(file_bytes)
-    return {"url": f"/uploads/{local_name}", "key": key, "storage": "local"}
+    base = settings.r2_public_url.rstrip("/")
+    url = f"{base}/{key}" if base else f"{settings.r2_endpoint.rstrip('/')}/{settings.r2_bucket}/{key}"
+    return {"url": url, "key": key, "storage": "r2"}
+
+
+def delete_file(key: str) -> bool:
+    """Delete a file from R2. Returns True on success."""
+    if not _r2_enabled():
+        return False
+    try:
+        _client().delete_object(Bucket=settings.r2_bucket, Key=key)
+        return True
+    except Exception as e:
+        print(f"[STORAGE] Delete failed: {e}")
+        return False
