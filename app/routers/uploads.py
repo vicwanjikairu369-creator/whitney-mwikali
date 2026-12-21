@@ -13,7 +13,7 @@ ALLOWED = {
     "audio/mpeg", "audio/mp3", "audio/wav", "audio/ogg", "audio/x-wav",
 }
 
-MAX_SIZE = 25 * 1024 * 1024  # 25 MB
+MAX_SIZE = 25 * 1024 * 1024 # 120MB
 
 
 @router.post("")
