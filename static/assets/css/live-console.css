@@ -1,0 +1,133 @@
+.zap-console {
+  position: relative;
+  width: min(100%, 480px);
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid rgba(65, 145, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(5, 13, 28, 0.94);
+  box-shadow:
+    0 0 35px rgba(0, 102, 255, 0.15),
+    0 20px 60px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+  font-family: Consolas, Monaco, monospace;
+}
+
+.zap-console-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 18px;
+  background: #101d32;
+  border-bottom: 1px solid #233b5c;
+}
+
+.zap-console-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.zap-console-dot:nth-child(1) {
+  background: #ff605c;
+}
+
+.zap-console-dot:nth-child(2) {
+  background: #ffbd44;
+}
+
+.zap-console-dot:nth-child(3) {
+  background: #00ca4e;
+}
+
+.zap-console-title {
+  margin-left: 10px;
+  color: #a9c6ee;
+  font-size: 12px;
+}
+
+.zap-console-body {
+  display: flex;
+  padding: 20px 16px;
+  min-height: 240px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.zap-line-numbers {
+  flex-shrink: 0;
+  padding-right: 16px;
+  color: #526783;
+  text-align: right;
+  user-select: none;
+}
+
+.zap-console-code {
+  margin: 0;
+  color: #d5e6ff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.zap-keyword {
+  color: #60a5fa;
+}
+
+.zap-string {
+  color: #86efac;
+}
+
+.zap-function {
+  color: #fcd34d;
+}
+
+.zap-console-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: #60a5fa;
+  vertical-align: middle;
+  animation: zapBlink 0.8s steps(2) infinite;
+}
+
+@keyframes zapBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.zap-console-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #0c1728;
+  border-top: 1px solid #233b5c;
+  color: #9fb7d6;
+  font-size: 11px;
+}
+
+.zap-status-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38d996;
+  box-shadow: 0 0 10px #38d996;
+}
+
+@media (max-width: 760px) {
+  .zap-console {
+    width: 100%;
+  }
+
+  .zap-console-body {
+    font-size: 11px;
+    min-height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zap-console-cursor {
+    animation: none;
+  }
+}
