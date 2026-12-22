@@ -9,6 +9,7 @@ from app.config import settings
 from app.db import models  # Register new models.
 from app.modules.identity.router import router as identity_router
 from app.modules.crm.router import router as crm_router
+from app.modules.services.router import router as services_router
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND = BASE_DIR / "static"
@@ -29,6 +30,7 @@ app.add_middleware(
 
 app.include_router(identity_router, prefix="/api/v1")
 app.include_router(crm_router, prefix="/api/v1")
+app.include_router(services_router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["System"])

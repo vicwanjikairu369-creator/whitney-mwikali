@@ -7,3 +7,8 @@ __all__ = [
     "organization_models",
     "crm_models",
 ]
+
+from app.modules.services.models import Service  # noqa: F401, E402
+
+from app.modules.sales import models as sales_models  # noqa: F401, E402
+
