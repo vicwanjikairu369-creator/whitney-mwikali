@@ -22,6 +22,10 @@ class Lead(Base):
     __tablename__ = "crm_leads"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int | None] = mapped_column(
+        ForeignKey("organizations.id", ondelete="RESTRICT"),
+        nullable=True,
+    )
 
     first_name: Mapped[str] = mapped_column(String(100), nullable=False)
     last_name: Mapped[str] = mapped_column(String(100), default="", nullable=False)
@@ -54,11 +58,13 @@ class Lead(Base):
         nullable=False,
     )
 
+    organization = relationship("Organization", foreign_keys=[organization_id])
     assigned_to = relationship("User", foreign_keys=[assigned_to_user_id])
     inquiries = relationship("Inquiry", back_populates="lead")
     interactions = relationship("Interaction", back_populates="lead")
 
     __table_args__ = (
+        Index("ix_crm_leads_organization", "organization_id"),
         Index("ix_crm_leads_email", "email"),
         Index("ix_crm_leads_status", "status"),
         Index("ix_crm_leads_source", "source"),
@@ -71,6 +77,10 @@ class Client(Base):
     __tablename__ = "crm_clients"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int | None] = mapped_column(
+        ForeignKey("organizations.id", ondelete="RESTRICT"),
+        nullable=True,
+    )
 
     client_code: Mapped[str | None] = mapped_column(
         String(40), unique=True, nullable=True
@@ -120,6 +130,7 @@ class Client(Base):
         nullable=False,
     )
 
+    organization = relationship("Organization", foreign_keys=[organization_id])
     user = relationship("User", foreign_keys=[user_id])
     converted_from_lead = relationship(
         "Lead", foreign_keys=[converted_from_lead_id]
@@ -132,6 +143,7 @@ class Client(Base):
     interactions = relationship("Interaction", back_populates="client")
 
     __table_args__ = (
+        Index("ix_crm_clients_organization", "organization_id"),
         Index("ix_crm_clients_email", "email"),
         Index("ix_crm_clients_status", "status"),
         Index("ix_crm_clients_company", "company_name"),

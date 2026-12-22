@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up your workspace | ZAPTRUV</title>
+<link rel="stylesheet" href="/static/assets/css/portal.css">
+</head>
+<body>
+<main class="content">
+<nav><a href="/">ZAPTRUV</a><a href="/dashboard">Dashboard</a><button id="logout-button" class="btn secondary" style="width:auto">Sign out</button></nav>
+<h1>Set up your workspace</h1>
+<p>Create an organization workspace to manage your team, services, clients and projects.</p>
+<form id="organization-form" class="panel">
+<label class="field"><span>Organization name</span><input id="organization-name" name="name" minlength="2" maxlength="180" required placeholder="Your organization"></label>
+<label class="field"><span>Legal name (optional)</span><input id="legal-name" name="legal_name" maxlength="220" placeholder="Registered legal name"></label>
+<button class="btn" type="submit">Create workspace</button>
+<p id="message" class="notice" role="status"></p>
+</form>
+<p class="toplink"><a href="/dashboard">I already belong to an organization — continue to dashboard</a></p>
+</main>
+<script src="/static/assets/js/portal.js"></script>
+</body>
+</html>

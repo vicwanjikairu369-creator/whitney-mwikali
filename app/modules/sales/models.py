@@ -25,6 +25,10 @@ class SalesOpportunity(Base):
     __tablename__ = "sales_opportunities"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int | None] = mapped_column(
+        ForeignKey("organizations.id", ondelete="RESTRICT"),
+        nullable=True,
+    )
 
     title: Mapped[str] = mapped_column(String(180), nullable=False)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
@@ -79,6 +83,7 @@ class SalesOpportunity(Base):
         nullable=False,
     )
 
+    organization = relationship("Organization", foreign_keys=[organization_id])
     lead = relationship("Lead")
     client = relationship("Client")
     assigned_to = relationship("User", foreign_keys=[assigned_to_user_id])
@@ -102,6 +107,7 @@ class SalesOpportunity(Base):
             "estimated_value IS NULL OR estimated_value >= 0",
             name="ck_sales_opportunity_estimated_value",
         ),
+        Index("ix_sales_opportunities_organization", "organization_id"),
         Index("ix_sales_opportunities_stage", "stage"),
         Index("ix_sales_opportunities_lead", "lead_id"),
         Index("ix_sales_opportunities_client", "client_id"),
@@ -114,6 +120,10 @@ class Quotation(Base):
     __tablename__ = "sales_quotations"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    organization_id: Mapped[int | None] = mapped_column(
+        ForeignKey("organizations.id", ondelete="RESTRICT"),
+        nullable=True,
+    )
 
     quote_number: Mapped[str] = mapped_column(
         String(40),
@@ -151,6 +161,7 @@ class Quotation(Base):
         nullable=False,
     )
 
+    organization = relationship("Organization", foreign_keys=[organization_id])
     opportunity = relationship(
         "SalesOpportunity",
         back_populates="quotations",
@@ -172,6 +183,7 @@ class Quotation(Base):
             "(lead_id IS NULL AND client_id IS NOT NULL)",
             name="ck_sales_quotation_exactly_one_customer",
         ),
+        Index("ix_sales_quotations_organization", "organization_id"),
         Index("ix_sales_quotations_opportunity", "opportunity_id"),
         Index("ix_sales_quotations_lead", "lead_id"),
         Index("ix_sales_quotations_client", "client_id"),

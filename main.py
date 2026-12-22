@@ -10,6 +10,10 @@ from app.db import models  # Register new models.
 from app.modules.identity.router import router as identity_router
 from app.modules.crm.router import router as crm_router
 from app.modules.services.router import router as services_router
+from app.modules.sales.router import router as sales_router
+from app.modules.sales.quotations import router as quotations_router
+from app.modules.projects.router import router as projects_router
+from app.modules.organizations.router import router as organizations_router
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND = BASE_DIR / "static"
@@ -31,6 +35,20 @@ app.add_middleware(
 app.include_router(identity_router, prefix="/api/v1")
 app.include_router(crm_router, prefix="/api/v1")
 app.include_router(services_router, prefix="/api/v1")
+app.include_router(sales_router, prefix="/api/v1")
+app.include_router(quotations_router, prefix="/api/v1")
+app.include_router(projects_router, prefix="/api/v1")
+app.include_router(organizations_router, prefix="/api/v1")
+
+
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return FileResponse(FRONTEND / "login.html")
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard_page():
+    return FileResponse(FRONTEND / "dashboard.html")
 
 
 @app.get("/health", tags=["System"])
@@ -44,3 +62,44 @@ def index():
 
 
 app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
+
+
+
+@app.get("/register", include_in_schema=False)
+def page_register():
+    return FileResponse(FRONTEND / "register.html")
+
+
+@app.get("/forgot-password", include_in_schema=False)
+def page_forgot_password():
+    return FileResponse(FRONTEND / "forgot-password.html")
+
+
+@app.get("/reset-password", include_in_schema=False)
+def page_reset_password():
+    return FileResponse(FRONTEND / "reset-password.html")
+
+
+@app.get("/verify-email", include_in_schema=False)
+def page_verify_email():
+    return FileResponse(FRONTEND / "verify-email.html")
+
+
+@app.get("/onboarding", include_in_schema=False)
+def page_onboarding():
+    return FileResponse(FRONTEND / "onboarding.html")
+
+
+@app.get("/privacy", include_in_schema=False)
+def page_privacy():
+    return FileResponse(FRONTEND / "privacy.html")
+
+
+@app.get("/terms", include_in_schema=False)
+def page_terms():
+    return FileResponse(FRONTEND / "terms.html")
+
+
+@app.get("/cookies", include_in_schema=False)
+def page_cookies():
+    return FileResponse(FRONTEND / "cookies.html")
