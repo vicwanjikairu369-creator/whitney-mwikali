@@ -42,7 +42,16 @@
         if (!result.access_token) throw new Error("The server did not return a session token.");
 
         sessionStorage.setItem(TOKEN_KEY, result.access_token);
-        window.location.assign("/dashboard");
+        const destinationResponse = await fetch("/api/v1/workspace/destination", {
+          headers: { Authorization: `Bearer ${result.access_token}` }
+        });
+        const destination = await destinationResponse.json().catch(() => ({}));
+
+        if (!destinationResponse.ok || !destination.destination) {
+          throw new Error(destination.detail || "Your workspace could not be identified.");
+        }
+
+        window.location.assign(destination.destination);
       } catch (error) {
         showMessage(message, error.message || "Unable to sign in.", true);
         button.disabled = false;

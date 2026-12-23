@@ -1,0 +1,43 @@
+
+.account-result {
+    text-align: center;
+    padding: 18px 0;
+}
+.account-result-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #e7f0ff;
+    color: #0756b5;
+    font-size: 34px;
+    margin: 0 auto 20px;
+}
+.account-result h2 {
+    margin-bottom: 12px;
+}
+.account-result p {
+    line-height: 1.6;
+}
+.account-result-email {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.account-result-button {
+    display: block;
+    text-align: center;
+    margin: 22px 0 12px;
+    text-decoration: none;
+}
+.account-result-secondary {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 10px;
+}
+[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | ZAPTRUV Automation Tech</title>
+<meta name="description" content="Discover the story, mission, vision and creator behind ZAPTRUV Automation Tech.">
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#14233d;
+    background:#f4f7fc;
+    line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+nav{
+    background:#071a34;
+    color:white;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+}
+.brand{font-size:26px;font-weight:800;letter-spacing:2px}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{
+    display:inline-block;
+    background:#1265e8;
+    color:white;
+    padding:12px 22px;
+    border-radius:9px;
+    font-weight:700;
+}
+.hero{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    min-height:470px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:#071a34;
+    color:white;
+}
+.animation{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+    background:linear-gradient(125deg,#06152b,#164d91,#071a34);
+    background-size:200% 200%;
+    animation:background 6s ease-in-out infinite;
+}
+.ring{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:350px;
+    height:350px;
+    border:1px solid #78baff88;
+    border-radius:50%;
+    box-shadow:0 0 60px #2385ff66;
+    animation:pulse 6s ease-in-out infinite;
+}
+.ring.two{width:500px;height:500px;animation-delay:-2s}
+.ring.three{width:700px;height:700px;animation-delay:-4s}
+@keyframes background{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+}
+@keyframes pulse{
+    0%,100%{transform:translate(-50%,-50%) scale(.75);opacity:.3}
+    50%{transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+}
+.hero-content{padding:60px 20px;max-width:950px}
+.eyebrow{
+    color:#8bc4ff;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+h1{
+    font-size:clamp(44px,8vw,88px);
+    line-height:1.05;
+    margin:18px 0;
+    letter-spacing:-2px;
+}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 18px}
+h3{margin:0 0 10px}
+.hero p{font-size:20px;color:#d7e9ff}
+.journey{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:25px;
+}
+.journey span{
+    border:1px solid #81b7ff77;
+    background:#071a34aa;
+    padding:7px 13px;
+    border-radius:25px;
+    font-size:13px;
+}
+main{max-width:1150px;margin:auto;padding:45px 22px}
+section{margin-bottom:45px}
+.kicker{
+    color:#1265e8;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+.card{
+    background:white;
+    border:1px solid #dce5f2;
+    border-radius:16px;
+    padding:25px;
+    box-shadow:0 5px 18px #122b5010;
+}
+.story{border-left:4px solid #1265e8}
+p{margin:0 0 14px}
+footer{
+    background:#071a34;
+    color:#d8e9ff;
+    padding:30px 6%;
+    text-align:center;
+}
+@media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a class="brand" href="/">ZAPTRUV</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/login">Sign in</a>
+        <a class="btn" href="/register">Create account</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="animation" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="ring two"></div>
+        <div class="ring three"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="eyebrow">The ZAPTRUV Story</div>
+        <h1>From Dream<br>to Reality.</h1>
+        <p>Discover. Build. Automate. Connect.</p>
+
+        <div class="journey">
+            <span>Dream</span>
+            <span>→ Discover</span>
+            <span>→ Build</span>
+            <span>→ Automate</span>
+            <span>→ Connect</span>
+            <span>→ Reality</span>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section>
+    <div class="kicker">Who we are</div>
+    <h2>ZAPTRUV Automation Tech</h2>
+    <p>
+        ZAPTRUV Automation Tech is a technology business focused
+        on transforming creative ideas into practical digital solutions.
+    </p>
+    <p>
+        Our vision brings together software development,
+        business automation, intelligent systems and digital
+        transformation to solve real-world challenges.
+    </p>
+</section>
+
+<section>
+    <div class="kicker">Our foundation</div>
+    <h2>Mission, Vision and Values</h2>
+
+    <div class="grid">
+        <article class="card">
+            <h3>Our Mission</h3>
+            <p>To build accessible, reliable technology that helps
+            people and businesses solve real problems.</p>
+        </article>
+
+        <article class="card">
+            <h3>Our Vision</h3>
+            <p>To become a connected technology ecosystem supporting
+            businesses, creators and communities globally.</p>
+        </article>
+
+        <article class="card">
+            <h3>Our Values</h3>
+            <p>Innovation, integrity, creativity, functionality,
+            continuous learning and meaningful connection.</p>
+        </article>
+    </div>
+</section>
+
+<section>
+    <div class="kicker">Our approach</div>
+    <h2>From ideas to solutions</h2>
+
+    <div class="grid">
+        <article class="card">
+            <h3>01 · Discover</h3>
+            <p>Understand problems and identify opportunities.</p>
+        </article>
+
+        <article class="card">
+            <h3>02 · Build</h3>
+            <p>Design and develop practical digital products.</p>
+        </article>
+
+        <article class="card">
+            <h3>03 · Automate</h3>
+            <p>Reduce repetitive work through intelligent workflows.</p>
+        </article>
+
+        <article class="card">
+            <h3>04 · Connect</h3>
+            <p>Bring people, businesses and digital systems together.</p>
+        </article>
+    </div>
+</section>
+
+<section>
+    <div class="kicker">Business stories</div>
+    <h2>What we are building</h2>
+
+    <div class="grid">
+        <article class="card story">
+            <h3>Business Automation</h3>
+            <p>Exploring connected workflows that simplify
+            everyday business operations.</p>
+        </article>
+
+        <article class="card story">
+            <h3>Customer Relationships</h3>
+            <p>Developing tools for managing customers,
+            leads, opportunities and quotations.</p>
+        </article>
+
+        <article class="card story">
+            <h3>Digital Project Management</h3>
+            <p>Building systems that connect projects,
+            teams and business processes.</p>
+        </article>
+    </div>
+</section>
+
+<section>
+    <div class="kicker">The creator</div>
+    <h2>Behind ZAPTRUV</h2>
+
+    <div class="card">
+        <p>
+            ZAPTRUV Automation Tech began with an ambition
+            to transform creative ideas into useful technology
+            and build a connected digital business ecosystem.
+        </p>
+        <p>
+            The creator's full public profile and origin story
+            will be published here as the business grows.
+        </p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Explore ZAPTRUV</h2>
+    <p>Access the platform or create your business account.</p>
+    <a class="btn" href="/register">Create account</a>
+    <a class="btn" href="/login">Sign in</a>
+</section>
+
+</main>
+
+<footer>
+    <strong>ZAPTRUV Automation Tech</strong>
+    <p>Discover. Build. Automate. Connect.</p>
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a> ·
+    <a href="/cookies">Cookies</a>
+</footer>
+
+</body>
+</html>

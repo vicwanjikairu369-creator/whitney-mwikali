@@ -35,6 +35,24 @@
     <script>
         document.documentElement.classList.add("js-enabled");
     </script>
+<link rel="stylesheet" href="/static/assets/css/signup.css">
+
+<style>
+#nav-create-account {
+    background: #0756b5;
+    color: #fff !important;
+    border-radius: 10px;
+    padding: 10px 17px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+#nav-create-account:hover {
+    background: #06448f;
+}
+</style>
 </head>
 
 <body>
@@ -73,8 +91,10 @@
             <div class="nav-links" id="nav-links">
                 <a href="#home" class="nav-link active">Home</a>
                 <a href="/login" class="nav-link">Sign in</a>
+<a id="nav-create-account" href="/register"
+   class="nav-link zaptruv-create-account">Create account</a>
                 <a href="#services" class="nav-link">Services</a>
-                <a href="#about" class="nav-link">About</a>
+                <a href="/about" class="nav-link">About</a>
                 <a href="#process" class="nav-link">Our Process</a>
                 <a href="#portfolio" class="nav-link">Portfolio</a>
                 <a href="#contact" class="nav-link nav-contact">Let's Talk <span aria-hidden="true">↗</span></a>
@@ -768,7 +788,7 @@
                     <h4>Explore</h4>
                     <a href="#home">Home</a>
                     <a href="#services">Services</a>
-                    <a href="#about">About</a>
+                    <a href="/about">About</a>
                     <a href="#process">Our Process</a>
                     <a href="#portfolio">Portfolio</a>
                 </div>
@@ -915,6 +935,12 @@
             }
         });
     </script>
+
+
+<div class="signup-prompt homepage-signup">
+  <a class="btn signup-button" href="/register">Create an account</a>
+  <a class="signup-login" href="/login">Sign in</a>
+</div>
 
 </body>
 </html>

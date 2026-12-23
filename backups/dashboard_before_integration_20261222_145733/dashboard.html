@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Workspace | ZAPTRUV</title>
+  <link rel="stylesheet" href="/static/assets/css/portal.css">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <a class="portal-brand" href="/">
+        <span class="brand-mark">Z</span>
+        <span><strong>ZAPTRUV</strong><small>WORKSPACE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="side-link active" href="/dashboard">Overview</a>
+      <a class="side-link" href="/#services">Services</a>
+      <a class="side-link" href="/#contact">Contact</a>
+      <button id="logout-button" class="logout-button">Sign out</button>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="workspace-header">
+        <div>
+          <div class="eyebrow">ZAPTRUV COMMAND</div>
+          <h1>Your workspace.</h1>
+          <p class="muted">Your authenticated account overview.</p>
+        </div>
+        <div class="account-chip" id="account-email">Loading account…</div>
+      </header>
+
+      <section class="welcome-panel">
+        <div class="eyebrow">ACCOUNT ACCESS CONFIRMED</div>
+        <h2>Welcome, <span id="account-name">there</span>.</h2>
+        <p>Your identity has been verified by the ZAPTRUV backend.</p>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="workspace-card">
+          <span class="card-number">01</span>
+          <h3>CRM</h3>
+          <p>Customer and inquiry management.</p>
+          <span class="coming-label">Workspace module</span>
+        </article>
+        <article class="workspace-card">
+          <span class="card-number">02</span>
+          <h3>Sales</h3>
+          <p>Opportunities and quotations.</p>
+          <span class="coming-label">Workspace module</span>
+        </article>
+        <article class="workspace-card">
+          <span class="card-number">03</span>
+          <h3>Projects</h3>
+          <p>Project and delivery management.</p>
+          <span class="coming-label">Workspace module</span>
+        </article>
+        <article class="workspace-card">
+          <span class="card-number">04</span>
+          <h3>Organizations</h3>
+          <p>Organization membership and access.</p>
+          <span class="coming-label">Workspace module</span>
+        </article>
+      </section>
+
+      <p class="workspace-note">
+        This is the first authenticated workspace screen. The modules above
+        are navigation foundations, not claims that their complete dashboards
+        are already available.
+      </p>
+      <p id="dashboard-message" class="message" role="status"></p>
+    </main>
+  </div>
+  <script src="/static/assets/js/auth.js" defer></script>
+</body>
+</html>

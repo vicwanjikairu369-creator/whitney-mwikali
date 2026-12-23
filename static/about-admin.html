@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Manager | ZAPTRUV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#15243c;font-family:Arial,sans-serif}
+header{background:#07172e;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header a{color:white}
+main{max-width:1000px;margin:auto;padding:22px}
+section,.story{background:white;padding:22px;border:1px solid #d6dfec;border-radius:14px;margin:16px 0}
+h1,h2{margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #aab8ca;border-radius:7px;font:inherit}
+textarea{min-height:100px;resize:vertical}
+button{background:#1556a3;color:white;border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+button.secondary{background:#52647b}
+button.danger{background:#a72c36}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+small{display:block;color:#53647b;overflow-wrap:anywhere}
+#status{padding:12px;background:#e3ebf8;border-radius:8px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><strong>ZAPTRUV — About Manager</strong>
+<div><a href="/dashboard">Dashboard</a> · <a href="/about">View About</a></div></header>
+<main>
+<h1>About page editor</h1>
+<p id="status" role="status">Checking administrator session…</p>
+<div id="editor" hidden>
+<section>
+<h2>Hero background</h2>
+<label>Headline</label><input id="headline">
+<label>Introduction</label><textarea id="introduction"></textarea>
+<label>Background video (MP4 or WebM, up to 30 MB)</label>
+<input type="file" accept="video/mp4,video/webm" id="video-file">
+<small id="background_video"></small>
+<label>Fallback background image</label>
+<input type="file" accept="image/jpeg,image/png,image/webp" id="bg-file">
+<small id="background_image"></small>
+</section>
+<section>
+<h2>Mission and vision</h2>
+<label>Mission</label><textarea id="mission"></textarea>
+<label>Vision</label><textarea id="vision"></textarea>
+</section>
+<section>
+<h2>Creator profile</h2>
+<label>Name</label><input id="creator_name">
+<label>Biography</label><textarea id="creator_bio"></textarea>
+<label>Profile image</label>
+<input type="file" accept="image/jpeg,image/png,image/webp" id="creator-file">
+<small id="creator_image"></small>
+</section>
+<section>
+<h2>Business stories</h2>
+<div id="stories"></div>
+<button id="add" type="button">+ Add story</button>
+</section>
+<div class="actions">
+<button id="save">Save draft</button>
+<button id="publish">Save and publish</button>
+<a href="/about" target="_blank">Preview published page</a>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const api="/api/v1/about-content";
+const fields=["headline","introduction","mission","vision","creator_name","creator_bio"];
+let data={}, token="";
+function findToken(){
+ for(const storage of [localStorage,sessionStorage]){
+  for(const key of Object.keys(storage)){
+   const raw=storage.getItem(key)||"";
+   let candidates=[raw];
+   try{const obj=JSON.parse(raw);if(obj&&typeof obj==="object")candidates.push(obj.access_token,obj.token);}catch{}
+   for(const value of candidates){
+    if(typeof value==="string"&&/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value))return value;
+   }
+  }
+ }
+ return "";
+}
+function status(s){$("status").textContent=s;}
+async function request(path,opts={}){
+ const res=await fetch(api+path,{...opts,headers:{Authorization:"Bearer "+token,...opts.headers}});
+ const body=await res.json().catch(()=>({}));
+ if(!res.ok)throw Error(typeof body.detail==="string"?body.detail:"Request failed ("+res.status+")");
+ return body;
+}
+async function upload(file){
+ if(!file)return null;
+ if(file.size>30*1024*1024)throw Error("File exceeds 30 MB.");
+ return request("/admin/upload",{method:"POST",headers:{"Content-Type":file.type},body:file});
+}
+function bindUpload(id,key){
+ $(id).onchange=async e=>{
+  try{
+   const file=e.target.files[0];if(!file)return;
+   status("Uploading media…");
+   const r=await upload(file);data[key]=r.url;$(key).textContent=r.url;
+   status("Media uploaded. Save the draft to keep this change.");
+  }catch(err){status(err.message);}
+ };
+}
+function storyEditor(s){
+ const box=document.createElement("div");box.className="story";
+ const title=document.createElement("input");title.value=s.title||"";
+ const body=document.createElement("textarea");body.value=s.body||"";
+ const file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp,video/mp4,video/webm";
+ const note=document.createElement("small");note.textContent=s.media_url||"No media";
+ const remove=document.createElement("button");remove.className="danger";remove.textContent="Remove story";
+ const label=t=>{const l=document.createElement("label");l.textContent=t;return l;};
+ box.append(label("Story title"),title,label("Story"),body,label("Image or short clip"),file,note,remove);
+ title.oninput=()=>s.title=title.value;
+ body.oninput=()=>s.body=body.value;
+ file.onchange=async e=>{
+  try{
+   if(!e.target.files[0])return;
+   status("Uploading story media…");
+   const r=await upload(e.target.files[0]);s.media_url=r.url;s.media_type=r.type;note.textContent=r.url;
+   status("Story media uploaded. Save draft to keep it.");
+  }catch(err){status(err.message);}
+ };
+ remove.onclick=()=>{data.stories=data.stories.filter(x=>x!==s);box.remove();};
+ $("stories").append(box);
+}
+function render(){
+ fields.forEach(k=>$(k).value=data[k]||"");
+ for(const k of ["background_video","background_image","creator_image"])$(k).textContent=data[k]||"No media selected";
+ $("stories").replaceChildren();
+ data.stories=data.stories||[];
+ data.stories.forEach(storyEditor);
+}
+async function save(){
+ fields.forEach(k=>data[k]=$(k).value);
+ await request("/admin/draft",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+}
+$("add").onclick=()=>{const s={title:"",body:"",media_url:"",media_type:"image"};data.stories.push(s);storyEditor(s);};
+$("save").onclick=async()=>{try{await save();status("Draft saved. Public page is unchanged.");}catch(e){status(e.message);}};
+$("publish").onclick=async()=>{
+ if(!confirm("Publish this About page to visitors?"))return;
+ try{await save();await request("/admin/publish",{method:"POST"});status("Published successfully.");}
+ catch(e){status(e.message);}
+};
+bindUpload("video-file","background_video");
+bindUpload("bg-file","background_image");
+bindUpload("creator-file","creator_image");
+(async()=>{
+ token=findToken();
+ if(!token){status("Sign in through /login with an administrator account, then return to /admin/about.");return;}
+ try{
+  const r=await request("/admin");data=r.draft;render();$("editor").hidden=false;status("Administrator editor ready.");
+ }catch(e){status("Access denied or session expired: "+e.message);}
+})();
+</script>
+</body>
+</html>

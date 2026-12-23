@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | ZAPTRUV Automation Tech</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#14243c}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 6%;background:#07172e;color:white;gap:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+.brand{font-size:22px;font-weight:800}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+.hero{position:relative;overflow:hidden;min-height:440px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#07172e,#124d91);color:white}
+.hero video,.shade,.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{background:linear-gradient(90deg,rgba(3,15,35,.86),rgba(4,24,55,.5))}
+.hero-content{position:relative;z-index:2;padding:65px 20px}
+.hero h1{font-size:clamp(40px,7vw,82px);margin:12px 0}
+.hero p{font-size:clamp(17px,2.5vw,24px);max-width:750px;line-height:1.6}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;color:#b6d9ff;font-weight:bold}
+main{max-width:1160px;margin:auto;padding:38px 22px}
+h2{color:#102e58;font-size:30px}
+p{line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:white;border:1px solid #dce4ef;border-radius:16px;padding:24px;box-shadow:0 5px 20px #14243c0b}
+.story{overflow:hidden;padding:0}
+.story .body{padding:22px}
+.story img,.story video{width:100%;height:230px;object-fit:cover;background:#07172e}
+.creator img{width:140px;height:140px;object-fit:cover;border-radius:50%}
+footer{background:#07172e;color:white;padding:28px;text-align:center}
+footer a{color:white;margin:8px}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px}
+#motion{position:absolute;right:16px;bottom:16px;z-index:3;background:#fff;color:#14243c}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.hero video{display:none}}
+</style>
+</head>
+<body>
+<nav>
+<a class="brand" href="/">ZAPTRUV</a>
+<div class="links"><a href="/">Home</a><a href="/about">About</a><a href="/login">Sign in</a></div>
+</nav>
+<header class="hero">
+<div class="hero-bg" id="hero-bg"></div>
+<video id="hero-video" autoplay muted loop playsinline hidden></video>
+<div class="shade"></div>
+<div class="hero-content">
+<div class="eyebrow">ZAPTRUV Automation Tech</div>
+<h1 id="headline">From Dream to Reality</h1>
+<p id="intro">Discover. Build. Automate. Connect.</p>
+</div>
+<button id="motion" hidden>Pause background</button>
+</header>
+<main>
+<div class="grid">
+<section class="card"><h2>Our Mission</h2><p id="mission"></p></section>
+<section class="card"><h2>Our Vision</h2><p id="vision"></p></section>
+</div>
+<section id="stories-section" hidden>
+<h2>Business Stories</h2>
+<div class="grid" id="stories"></div>
+</section>
+<section id="creator-section" class="card creator" hidden>
+<h2>Meet the Creator</h2>
+<img id="creator-image" hidden alt="Creator profile">
+<h3 id="creator-name"></h3>
+<p id="creator-bio"></p>
+</section>
+<p id="error" role="status"></p>
+</main>
+<footer>
+<strong>ZAPTRUV Automation Tech</strong>
+<p>Discover. Build. Automate. Connect.</p>
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="/cookies">Cookies</a>
+</footer>
+<script>
+const el=id=>document.getElementById(id);
+const mediaPath=url=>typeof url==="string"&&url.startsWith("/static/uploads/about/")?url:"";
+const video=el("hero-video");
+const motion=el("motion");
+motion.onclick=()=>{
+ if(video.paused){video.play().catch(()=>{});motion.textContent="Pause background";}
+ else{video.pause();motion.textContent="Play background";}
+};
+async function load(){
+ try{
+  const res=await fetch("/api/v1/about-content/public");
+  if(!res.ok)throw Error("Unable to load About content.");
+  const d=await res.json();
+  el("headline").textContent=d.headline;
+  el("intro").textContent=d.introduction;
+  el("mission").textContent=d.mission;
+  el("vision").textContent=d.vision;
+  if(mediaPath(d.background_image)){
+   el("hero-bg").style.backgroundImage=`url("${mediaPath(d.background_image)}")`;
+   el("hero-bg").style.backgroundSize="cover";
+   el("hero-bg").style.backgroundPosition="center";
+  }
+  if(mediaPath(d.background_video)){
+   video.src=mediaPath(d.background_video);
+   video.muted=true;
+   if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    video.hidden=false;motion.hidden=false;
+    video.play().catch(()=>{motion.textContent="Play background";});
+   }
+  }
+  for(const s of d.stories||[]){
+   const card=document.createElement("article");card.className="card story";
+   if(mediaPath(s.media_url)){
+    const m=document.createElement(s.media_type==="video"?"video":"img");
+    m.src=mediaPath(s.media_url);
+    if(m.tagName==="VIDEO"){m.controls=true;m.playsInline=true;m.preload="metadata";}
+    else m.alt=s.title;
+    card.append(m);
+   }
+   const body=document.createElement("div");body.className="body";
+   const h=document.createElement("h3");h.textContent=s.title;
+   const p=document.createElement("p");p.textContent=s.body;
+   body.append(h,p);card.append(body);el("stories").append(card);
+  }
+  el("stories-section").hidden=!(d.stories||[]).length;
+  if(d.creator_name||d.creator_bio){
+   el("creator-section").hidden=false;
+   el("creator-name").textContent=d.creator_name;
+   el("creator-bio").textContent=d.creator_bio;
+   if(mediaPath(d.creator_image)){el("creator-image").src=mediaPath(d.creator_image);el("creator-image").hidden=false;}
+  }
+ }catch(e){el("error").textContent=e.message;}
+}
+load();
+</script>
+</body>
+</html>

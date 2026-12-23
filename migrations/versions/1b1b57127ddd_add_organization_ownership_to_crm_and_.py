@@ -1,90 +1,110 @@
-"""add organization ownership to crm and sales
+"""Add organization ownership to CRM and sales tables.
 
-Revision ID: 1b1b57127ddd
-Revises: 733509168183
-Create Date: 2026-12-22 07:21:33.260602
-
+This migration is safe to resume when some columns already exist.
+Existing data and existing organization_id values are preserved.
 """
-from typing import Sequence, Union
-
 from alembic import op
 import sqlalchemy as sa
 
+revision = "1b1b57127ddd"
+down_revision = "733509168183"
+branch_labels = None
+depends_on = None
 
-# revision identifiers, used by Alembic.
-revision: str = '1b1b57127ddd'
-down_revision: Union[str, Sequence[str], None] = '733509168183'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+TABLES = (
+    "crm_clients",
+    "crm_leads",
+    "sales_opportunities",
+    "sales_quotations",
+)
 
 
-def upgrade() -> None:
-    """Add organization ownership using SQLite-compatible DDL."""
+def upgrade():
     bind = op.get_bind()
+    inspector = sa.inspect(bind)
 
-    tables = [
-        ("crm_clients", "fk_crm_clients_organization_id_organizations"),
-        ("crm_leads", "fk_crm_leads_organization_id_organizations"),
-        ("sales_opportunities", "fk_sales_opportunities_organization_id_organizations"),
-        ("sales_quotations", "fk_sales_quotations_organization_id_organizations"),
-    ]
+    for table in TABLES:
+        if table not in inspector.get_table_names():
+            raise RuntimeError(
+                f"Cannot add organization ownership: "
+                f"table {table!r} does not exist."
+            )
 
-    for table, constraint_name in tables:
-        if bind.dialect.name == "sqlite":
-            op.execute(
-                sa.text(
-                    f"ALTER TABLE {table} "
-                    f"ADD COLUMN organization_id INTEGER "
-                    f"CONSTRAINT {constraint_name} "
-                    "REFERENCES organizations(id) ON DELETE RESTRICT"
+        columns = {
+            column["name"]
+            for column in inspector.get_columns(table)
+        }
+
+        if "organization_id" not in columns:
+            if bind.dialect.name == "sqlite":
+                op.execute(
+                    sa.text(
+                        f"ALTER TABLE {table} "
+                        "ADD COLUMN organization_id INTEGER "
+                        "REFERENCES organizations(id) ON DELETE RESTRICT"
+                    )
                 )
-            )
-        else:
-            op.add_column(
+            else:
+                op.add_column(
+                    table,
+                    sa.Column(
+                        "organization_id",
+                        sa.Integer(),
+                        nullable=True,
+                    ),
+                )
+                op.create_foreign_key(
+                    f"fk_{table}_organization_id_organizations",
+                    table,
+                    "organizations",
+                    ["organization_id"],
+                    ["id"],
+                    ondelete="RESTRICT",
+                )
+
+        inspector = sa.inspect(bind)
+        indexes = {
+            index["name"]
+            for index in inspector.get_indexes(table)
+        }
+        index_name = f"ix_{table}_organization"
+
+        if index_name not in indexes:
+            op.create_index(
+                index_name,
                 table,
-                sa.Column("organization_id", sa.Integer(), nullable=True),
-            )
-            op.create_foreign_key(
-                constraint_name,
-                table,
-                "organizations",
                 ["organization_id"],
-                ["id"],
-                ondelete="RESTRICT",
+                unique=False,
             )
 
-        op.create_index(
-            f"ix_{table}_organization",
-            table,
-            ["organization_id"],
-            unique=False,
-        )
 
-
-def downgrade() -> None:
-    """Remove only the organization ownership additions."""
+def downgrade():
     bind = op.get_bind()
 
-    tables = [
-        ("sales_quotations", "fk_sales_quotations_organization_id_organizations"),
-        ("sales_opportunities", "fk_sales_opportunities_organization_id_organizations"),
-        ("crm_leads", "fk_crm_leads_organization_id_organizations"),
-        ("crm_clients", "fk_crm_clients_organization_id_organizations"),
-    ]
+    for table in reversed(TABLES):
+        inspector = sa.inspect(bind)
+        indexes = {
+            index["name"]
+            for index in inspector.get_indexes(table)
+        }
+        index_name = f"ix_{table}_organization"
 
-    for table, constraint_name in tables:
-        op.drop_index(f"ix_{table}_organization", table_name=table)
+        if index_name in indexes:
+            op.drop_index(index_name, table_name=table)
 
-        if bind.dialect.name == "sqlite":
-            op.execute(
-                sa.text(
-                    f"ALTER TABLE {table} DROP COLUMN organization_id"
+        columns = {
+            column["name"]
+            for column in sa.inspect(bind).get_columns(table)
+        }
+
+        if "organization_id" in columns:
+            if bind.dialect.name == "sqlite":
+                with op.batch_alter_table(table) as batch:
+                    batch.drop_column("organization_id")
+            else:
+                op.drop_constraint(
+                    f"fk_{table}_organization_id_organizations",
+                    table,
+                    type_="foreignkey",
                 )
-            )
-        else:
-            op.drop_constraint(
-                constraint_name,
-                table,
-                type_="foreignkey",
-            )
-            op.drop_column(table, "organization_id")
+                op.drop_column(table, "organization_id")

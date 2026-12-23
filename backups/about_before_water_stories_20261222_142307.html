@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07142b">
+<meta name="description" content="Discover ZAPTRUV Automation Tech. We connect ideas, technology and intelligent automation to turn possibilities into practical solutions.">
+<title>About ZAPTRUV | Discover. Build. Automate. Connect.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#07142b;
+  --navy2:#0b1e3b;
+  --blue:#1769ff;
+  --electric:#3987ff;
+  --white:#fff;
+  --muted:#aab8ce;
+  --ink:#101b2e;
+  --surface:#f4f7fc;
+  --line:rgba(255,255,255,.13);
+  --radius:22px;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  font-family:"DM Sans",sans-serif;
+  color:var(--ink);
+  background:#fff;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(var(--max),calc(100% - 48px));margin:auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--blue);font-size:12px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase
+}
+.eyebrow:before{content:"";width:25px;height:2px;background:currentColor}
+h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-1.8px}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.12;margin:18px 0}
+p{line-height:1.8}
+.site-header{
+  position:fixed;inset:0 0 auto;z-index:50;
+  height:82px;color:white;
+  border-bottom:1px solid transparent;
+  transition:.3s ease;
+}
+.site-header.scrolled{
+  background:rgba(7,20,43,.94);
+  backdrop-filter:blur(18px);
+  border-color:var(--line);
+}
+.nav{
+  height:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:30px
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif}
+.brand-mark{
+  width:39px;height:39px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#3987ff,#0752dc);
+  font-size:20px;font-weight:900;
+  box-shadow:0 8px 25px #1769ff55
+}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:2px}
+.brand-name small{display:block;font:600 9px "DM Sans";letter-spacing:2.5px;color:#a9c6ff}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:13px;font-weight:600;color:#d8e3f6;transition:.2s}
+.nav-links a:hover{color:white}
+.nav-cta,.button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 21px;border-radius:9px;
+  background:var(--blue);color:white;font-weight:800;font-size:13px;
+  border:1px solid var(--blue);transition:.25s
+}
+.nav-cta:hover,.button:hover{transform:translateY(-3px);background:#0755e5}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:26px}
+.hero{
+  min-height:760px;height:min(900px,100svh);
+  position:relative;display:flex;align-items:center;
+  color:white;background:
+    radial-gradient(ellipse at 75% 45%,#1454a766,transparent 40%),
+    linear-gradient(120deg,#061126 0%,#0a1c39 55%,#07142b 100%);
+  overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#07142b 0%,#07142bdf 42%,#07142b55 100%);
+}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.hero-orbit{
+  position:absolute;width:min(62vw,760px);aspect-ratio:1;
+  border:1px solid #4d8eff25;border-radius:50%;
+  right:-5%;top:48%;transform:translateY(-50%);
+  animation:orbit 35s linear infinite
+}
+.hero-orbit:before,.hero-orbit:after{
+  content:"";position:absolute;border:1px solid #4d8eff25;border-radius:50%;
+  inset:12%
+}
+.hero-orbit:after{inset:25%}
+.orbit-core{
+  position:absolute;right:17%;top:21%;
+  width:13px;height:13px;background:#5ca0ff;border-radius:50%;
+  box-shadow:0 0 25px 9px #1769ff77
+}
+.hero-content{position:relative;z-index:3;padding-top:85px;max-width:790px}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 13px;border:1px solid #ffffff27;border-radius:30px;
+  background:#ffffff09;color:#d5e5ff;font-size:11px;
+  font-weight:800;letter-spacing:2px;text-transform:uppercase
+}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#55a0ff;box-shadow:0 0 12px #55a0ff}
+.hero h1{
+  font-size:clamp(48px,7.4vw,91px);line-height:1.04;
+  margin:27px 0 22px;max-width:850px;letter-spacing:-5px
+}
+.hero h1 span{
+  color:#65a5ff;
+  background:linear-gradient(100deg,#8fc0ff,#2878ff 65%,#a8d0ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero-copy{max-width:610px;color:#c0cde1;font-size:17px;line-height:1.85}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+.button-outline{background:transparent;border-color:#ffffff55}
+.button-outline:hover{background:#ffffff13}
+.hero-foot{
+  position:absolute;z-index:3;bottom:32px;left:0;right:0;
+  display:flex;justify-content:space-between;color:#9fb1cc;
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase
+}
+.hero-foot span:last-child{display:flex;align-items:center;gap:10px}
+.hero-foot span:last-child:before{content:"";height:1px;width:40px;background:#4e8fe8}
+@keyframes orbit{to{transform:translateY(-50%) rotate(360deg)}}
+
+.intro{padding:115px 0 120px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.intro h2{font-size:clamp(34px,4.4vw,57px)}
+.intro-copy{font-size:16px;color:#637087}
+.intro-copy strong{color:#142746}
+.intro-note{
+  border-left:3px solid var(--blue);padding:4px 0 4px 20px;
+  margin-top:27px;color:#344a68;font-weight:700
+}
+.intro-visual{
+  min-height:410px;border-radius:28px;overflow:hidden;position:relative;
+  background:
+    linear-gradient(145deg,#0b1e3bdf,#0b1e3b55),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85") center/cover;
+}
+.visual-panel{
+  position:absolute;inset:auto 25px 25px;
+  padding:24px;border:1px solid #ffffff32;
+  border-radius:18px;background:#07142bd9;color:white;
+  backdrop-filter:blur(15px)
+}
+.visual-panel strong{font:800 22px Manrope}
+.visual-panel p{margin:7px 0 0;color:#b9c9df;font-size:13px}
+
+.dark-section{
+  background:var(--navy);color:white;padding:115px 0;
+  position:relative;overflow:hidden
+}
+.section-heading{max-width:700px;margin-bottom:55px}
+.section-heading p{color:#a9b9d0;max-width:620px}
+.dark-section .eyebrow{color:#72aaff}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.pillar{
+  min-height:245px;padding:30px;border:1px solid #ffffff18;
+  background:linear-gradient(145deg,#ffffff0c,#ffffff03);
+  border-radius:18px;transition:.3s
+}
+.pillar:hover{transform:translateY(-7px);border-color:#438aff88;background:#ffffff12}
+.pillar-number{font-size:12px;color:#73aaff;font-weight:900;letter-spacing:2px}
+.pillar h3{font-size:23px;margin:27px 0 12px}
+.pillar p{font-size:14px;color:#adbed5;margin:0}
+.pillar-icon{
+  width:43px;height:43px;display:grid;place-items:center;
+  border-radius:12px;background:#1769ff24;color:#81b3ff;font-size:21px
+}
+
+.mission{padding:120px 0;background:var(--surface)}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.statement{
+  padding:43px;border-radius:20px;background:white;
+  border:1px solid #e7edf6;box-shadow:0 12px 45px #0b28530a
+}
+.statement h3{font-size:28px;margin:25px 0 12px}
+.statement p{color:#65748b;margin-bottom:0}
+.statement-mark{font-size:30px;color:var(--blue)}
+.values{padding:110px 0}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.value{padding-top:22px;border-top:2px solid #dbe5f3}
+.value h3{font-size:19px;letter-spacing:-.4px}
+.value p{font-size:13px;color:#718096}
+
+.stories{padding:115px 0;background:#f4f7fc}
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.story{
+  background:white;border:1px solid #e5ebf4;border-radius:18px;
+  overflow:hidden;transition:.3s
+}
+.story:hover{transform:translateY(-6px);box-shadow:0 20px 45px #0b285318}
+.story-image{height:215px;position:relative;overflow:hidden;background:#dce7f7}
+.story-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.story:hover img{transform:scale(1.05)}
+.story-content{padding:25px}
+.story-tag{font-size:10px;color:var(--blue);font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.story h3{font-size:21px;letter-spacing:-.5px;margin:12px 0}
+.story p{font-size:13px;color:#718096;margin:0}
+.story-link{display:inline-block;margin-top:18px;color:var(--blue);font-size:12px;font-weight:900}
+
+.creator{padding:120px 0;background:white}
+.creator-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:85px;align-items:center}
+.creator-art{
+  min-height:420px;border-radius:24px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#0b1e3b,#1769ff);
+  display:flex;align-items:center;justify-content:center;color:white
+}
+.creator-symbol{
+  font:900 clamp(100px,18vw,190px) Manrope;
+  opacity:.95;letter-spacing:-15px;text-shadow:0 20px 50px #06112666
+}
+.creator-art:after{
+  content:"ZAPTRUV";position:absolute;bottom:28px;left:30px;
+  font-weight:900;letter-spacing:5px;font-size:12px
+}
+.creator-copy p{color:#68778d}
+.creator-copy .creator-line{font-size:21px;color:#152b4b;font-weight:700;line-height:1.55}
+.creator-role{color:var(--blue);font-weight:900;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+
+.closing{
+  padding:100px 0;background:
+  radial-gradient(circle at 80% 20%,#1769ff55,transparent 34%),#07142b;
+  color:white;text-align:center
+}
+.closing h2{max-width:800px;margin:20px auto;font-size:clamp(36px,5vw,60px)}
+.closing p{max-width:600px;margin:0 auto 30px;color:#b7c7df}
+.footer{background:#050f20;color:white;padding:45px 0 25px}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-bottom:35px}
+.footer-copy{color:#8fa1bb;font-size:12px}
+.footer-links{display:flex;flex-wrap:wrap;gap:22px}
+.footer-links a{font-size:12px;color:#c4d0e1}
+.footer-bottom{border-top:1px solid #ffffff19;padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:#8192aa;font-size:11px}
+
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:850px){
+  .nav-links{
+    display:none;position:absolute;top:81px;left:0;right:0;
+    padding:25px;background:#07142b;flex-direction:column;align-items:stretch;gap:22px
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:15px}
+  .nav-cta{display:none}
+  .menu-toggle{display:block}
+  .hero{min-height:720px}
+  .hero h1{letter-spacing:-3px}
+  .intro-grid,.creator-grid{grid-template-columns:1fr;gap:40px}
+  .pillars{grid-template-columns:1fr 1fr}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .story-grid{grid-template-columns:1fr 1fr}
+  .creator-art{min-height:300px}
+}
+@media(max-width:560px){
+  .container{width:min(100% - 34px,var(--max))}
+  .site-header{height:72px}
+  .nav-links{top:71px}
+  .hero{height:auto;min-height:760px}
+  .hero-content{padding-top:90px}
+  .hero h1{font-size:49px;letter-spacing:-2.8px}
+  .hero-copy{font-size:15px}
+  .hero-foot{font-size:8px;letter-spacing:1px;bottom:20px}
+  .intro,.dark-section,.mission,.values,.stories,.creator{padding:78px 0}
+  .intro-visual{min-height:320px}
+  .pillars,.mission-grid,.story-grid,.values-grid{grid-template-columns:1fr}
+  .pillar{min-height:0}
+  .statement{padding:29px}
+  .footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}
+  .closing{padding:78px 0}
+}
+</style>
+</head>
+
+<body>
+<header class="site-header" id="header">
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="ZAPTRUV home">
+      <span class="brand-mark">Z</span>
+      <span class="brand-name">ZAPTRUV<small>AUTOMATION TECH</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="/">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#mission">Mission & Vision</a>
+      <a href="#capabilities">What We Do</a>
+      <a href="#values">Our Values</a>
+    </nav>
+
+    <a class="nav-cta" href="/#contact">Let's Connect <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-orbit" aria-hidden="true"><span class="orbit-core"></span></div>
+
+  <div class="container hero-content">
+    <div class="hero-label"><span class="live-dot"></span> Technology with purpose</div>
+    <h1>From dream<br>to <span>reality.</span></h1>
+    <p class="hero-copy">
+      Every meaningful innovation begins with an idea. At ZAPTRUV,
+      we bring ideas closer to reality through technology, intelligent
+      automation and connected digital experiences.
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="#story">Discover our story <span>↗</span></a>
+      <a class="button button-outline" href="#capabilities">Explore what we do</a>
+    </div>
+  </div>
+
+  <div class="container hero-foot">
+    <span>Ideas into possibilities</span>
+    <span>Discover. Build. Automate. Connect.</span>
+  </div>
+</section>
+
+<section class="intro" id="story">
+  <div class="container intro-grid">
+    <div class="reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>Technology should move ideas forward.</h2>
+      <div class="intro-copy">
+        <p>
+          ZAPTRUV Automation Tech is built around a simple belief:
+          technology is most valuable when it solves real problems,
+          creates meaningful opportunities and makes work more effective.
+        </p>
+        <p>
+          We bring together digital thinking, automation and connected
+          systems to help turn complex processes into clearer,
+          more accessible experiences.
+        </p>
+        <p>
+          We are building an ecosystem where people, ideas, businesses
+          and technology can work together — not as disconnected pieces,
+          but as parts of a bigger possibility.
+        </p>
+      </div>
+      <div class="intro-note">
+        We don't believe innovation should remain an idea.
+        We believe it should become something useful.
+      </div>
+    </div>
+
+    <div class="intro-visual reveal" role="img" aria-label="Technology and connected digital systems">
+      <div class="visual-panel">
+        <strong>Discover. Build. Automate. Connect.</strong>
+        <p>A connected approach to making technology useful, practical and accessible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section" id="capabilities">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">What drives us</span>
+      <h2>Four ideas. One connected direction.</h2>
+      <p>
+        Our approach moves from discovering possibilities to building
+        solutions, automating processes and connecting the systems
+        that make progress possible.
+      </p>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar reveal">
+        <div class="pillar-icon">⌕</div>
+        <div class="pillar-number">01 / DISCOVER</div>
+        <h3>See the possibility.</h3>
+        <p>Understand challenges, explore opportunities and identify where technology can make a meaningful difference.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="pillar-icon">⌘</div>
+        <div class="pillar-number">02 / BUILD</div>
+        <h3>Turn ideas into solutions.</h3>
+        <p>Shape practical digital experiences, tools and systems around real needs and clearly defined goals.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="pillar-icon">↻</div>
+        <div class="pillar-number">03 / AUTOMATE</div>
+        <h3>Make work flow better.</h3>
+        <p>Reduce repetitive processes and create smarter workflows that help people focus on meaningful work.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="pillar-icon">◎</div>
+        <div class="pillar-number">04 / CONNECT</div>
+        <h3>Bring systems together.</h3>
+        <p>Connect people, services, information and technology into experiences that work together.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="pillar-icon">✳</div>
+        <div class="pillar-number">05 / INNOVATE</div>
+        <h3>Keep exploring.</h3>
+        <p>Stay curious, test better approaches and keep looking for opportunities to improve how things work.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="pillar-icon">↗</div>
+        <div class="pillar-number">06 / GROW</div>
+        <h3>Create lasting value.</h3>
+        <p>Build with a long-term mindset, making room for learning, collaboration and sustainable progress.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Our direction</span>
+      <h2>Purpose behind the technology.</h2>
+      <p>Our mission and vision guide what we build, how we work and the possibilities we pursue.</p>
+    </div>
+    <div class="mission-grid">
+      <article class="statement reveal">
+        <div class="statement-mark">◎</div>
+        <span class="eyebrow">Our mission</span>
+        <h3>Make technology work for people.</h3>
+        <p>
+          To create accessible, practical and intelligent technology
+          solutions that simplify processes, connect opportunities
+          and empower people and businesses to achieve more.
+        </p>
+      </article>
+      <article class="statement reveal">
+        <div class="statement-mark">✧</div>
+        <span class="eyebrow">Our vision</span>
+        <h3>A world of connected possibilities.</h3>
+        <p>
+          To build a trusted technology ecosystem where innovation,
+          automation and meaningful connections make opportunities
+          more accessible and progress possible across communities.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="values" id="values">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">What we stand for</span>
+      <h2>Principles that shape our work.</h2>
+      <p>Our technology is only as meaningful as the principles behind it.</p>
+    </div>
+    <div class="values-grid">
+      <article class="value reveal">
+        <h3>Purposeful innovation</h3>
+        <p>We pursue ideas that address real needs and create practical value.</p>
+      </article>
+      <article class="value reveal">
+        <h3>People first</h3>
+        <p>We consider the people who use, depend on and are affected by technology.</p>
+      </article>
+      <article class="value reveal">
+        <h3>Integrity</h3>
+        <p>We value transparency, responsibility and honest communication.</p>
+      </article>
+      <article class="value reveal">
+        <h3>Continuous growth</h3>
+        <p>We stay open to learning, improvement and new possibilities.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="stories">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="eyebrow">The work behind the vision</span>
+      <h2>Ideas become meaningful through action.</h2>
+      <p>
+        Every solution starts with a challenge. These are the kinds
+        of transformations that shape the ZAPTRUV approach.
+      </p>
+    </div>
+
+    <div class="story-grid">
+      <article class="story reveal">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="A collaborative workspace" loading="lazy">
+        </div>
+        <div class="story-content">
+          <span class="story-tag">Connected operations</span>
+          <h3>From disconnected work to connected workflows.</h3>
+          <p>Bringing information, tasks and processes into a clearer flow so that work can be easier to coordinate.</p>
+        </div>
+      </article>
+
+      <article class="story reveal">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="People collaborating around technology" loading="lazy">
+        </div>
+        <div class="story-content">
+          <span class="story-tag">Digital solutions</span>
+          <h3>From an idea to a useful digital experience.</h3>
+          <p>Turning a need into a thoughtfully designed digital solution with a clear purpose and user journey.</p>
+        </div>
+      </article>
+
+      <article class="story reveal">
+        <div class="story-image">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="A connected global technology network" loading="lazy">
+        </div>
+        <div class="story-content">
+          <span class="story-tag">Intelligent automation</span>
+          <h3>From repetitive processes to smarter systems.</h3>
+          <p>Exploring how automation can reduce friction, improve consistency and give people more room to focus.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="creator">
+  <div class="container creator-grid">
+    <div class="creator-art reveal" aria-label="ZAPTRUV brand identity">
+      <span class="creator-symbol">Z</span>
+    </div>
+    <div class="creator-copy reveal">
+      <span class="eyebrow">The people behind the vision</span>
+      <h2>Built on curiosity. Driven by possibility.</h2>
+      <div class="creator-role">Founder &amp; Creator</div>
+      <p class="creator-line">
+        ZAPTRUV represents a belief that ideas deserve the opportunity
+        to become real, useful and meaningful.
+      </p>
+      <p>
+        Its journey is about exploring technology, learning through
+        building and creating solutions that bring people and
+        possibilities closer together.
+      </p>
+      <p>
+        The vision is bigger than a single product or platform:
+        it is about creating an environment where innovation can
+        be explored, developed and connected to real-world needs.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="container reveal">
+    <span class="eyebrow">The next chapter starts here</span>
+    <h2>Have an idea worth bringing to life?</h2>
+    <p>
+      Let's explore what is possible when people, ideas and technology
+      come together.
+    </p>
+    <a class="button" href="/#contact">Connect with ZAPTRUV <span>↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark">Z</span>
+        <span class="brand-name">ZAPTRUV<small>AUTOMATION TECH</small></span>
+      </a>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="#story">Our story</a>
+        <a href="#mission">Our purpose</a>
+        <a href="#capabilities">What we do</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> ZAPTRUV Automation Tech. All rights reserved.</span>
+      <span>Discover. Build. Automate. Connect.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const header = document.getElementById("header");
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("navLinks");
+
+  const updateHeader = () => header.classList.toggle("scrolled", window.scrollY > 25);
+  window.addEventListener("scroll", updateHeader, {passive:true});
+  updateHeader();
+
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "×" : "☰";
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+      toggle.textContent = "☰";
+    });
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.12});
+
+  document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+  // Lightweight animated network background.
+  const canvas = document.getElementById("hero-canvas");
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let points = [];
+  let width = 0, height = 0, frame = 0;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    const count = Math.min(75, Math.max(25, Math.floor(width / 17)));
+    points = Array.from({length:count}, () => ({
+      x:Math.random()*width,
+      y:Math.random()*height,
+      vx:(Math.random()-.5)*.28,
+      vy:(Math.random()-.5)*.28,
+      r:Math.random()*1.6+.5
+    }));
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,width,height);
+    for(let i=0;i<points.length;i++){
+      const p=points[i];
+      if(!reducedMotion){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>width)p.vx*=-1;
+        if(p.y<0||p.y>height)p.vy*=-1;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(111,169,255,.7)";
+      ctx.fill();
+
+      for(let j=i+1;j<points.length;j++){
+        const q=points[j];
+        const dx=p.x-q.x,dy=p.y-q.y;
+        const distance=Math.sqrt(dx*dx+dy*dy);
+        if(distance<125){
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y);
+          ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle=`rgba(75,139,235,${(1-distance/125)*.22})`;
+          ctx.lineWidth=.7;
+          ctx.stroke();
+        }
+      }
+    }
+    if(!reducedMotion) frame=requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+})();
+</script>
+</body>
+</html>

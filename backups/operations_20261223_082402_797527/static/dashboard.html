@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <meta name="description" content="ZAPTRUV business command centre">
+  <title>Command Centre | ZAPTRUV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/assets/css/portal.css">
+</head>
+<body class="dashboard-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="portal-brand" href="/dashboard" aria-label="ZAPTRUV home">
+        <span class="brand-mark">Z</span>
+        <span class="brand-copy"><strong>ZAPTRUV</strong><small>BUSINESS OS</small></span>
+      </a>
+
+      <div class="workspace-switch">
+        <span class="switch-icon">⌂</span>
+        <span class="switch-copy">
+          <small>WORKSPACE</small>
+          <select id="organization-select" aria-label="Choose organization">
+            <option value="">Loading workspace…</option>
+          </select>
+        </span>
+        <span class="switch-chevron">⌄</span>
+      </div>
+
+      <nav class="side-navigation" aria-label="Main navigation">
+        <div class="side-label">COMMAND</div>
+        <button class="side-link active" data-view="overview"><span class="nav-icon">◫</span><span>Overview</span><kbd>01</kbd></button>
+
+        <div class="side-label">MANAGE</div>
+        <button class="side-link" data-view="crm"><span class="nav-icon">◎</span><span>CRM</span></button>
+        <button class="side-link" data-view="sales"><span class="nav-icon">↗</span><span>Sales & quotations</span></button>
+        <button class="side-link" data-view="projects"><span class="nav-icon">◈</span><span>Projects</span></button>
+        <button class="side-link" data-view="organizations"><span class="nav-icon">⌘</span><span>Organizations</span></button>
+        <button class="side-link" data-view="services"><span class="nav-icon">◇</span><span>Services</span></button>
+
+        <div class="side-label">PUBLISH & CONTROL</div>
+        <a class="side-link" href="/admin/portfolio"><span class="nav-icon">◈</span><span>Portfolio studio</span><span class="external-mark">↗</span></a>
+        <a class="side-link" href="/admin/about"><span class="nav-icon">✳</span><span>Content studio</span><span class="external-mark">↗</span></a>
+        <a class="side-link" href="/docs"><span class="nav-icon">⌘</span><span>API explorer</span><span class="external-mark">↗</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-dot"></span><span>Workspace connected</span></div>
+        <button class="side-link" id="logout-button"><span class="nav-icon">↪</span><span>Sign out</span></button>
+        <div class="sidebar-brand-foot">ZAPTRUV AUTOMATION TECH <span>© 2026</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="connection-state"><span class="status-dot"></span><span>Live workspace</span></div>
+          <button class="icon-button" id="refresh-button" title="Refresh data" aria-label="Refresh data">↻</button>
+          <button class="icon-button" id="theme-button" title="Toggle appearance" aria-label="Toggle appearance">◐</button>
+          <div class="topbar-divider"></div>
+          <div class="user-chip">
+            <div class="user-avatar" id="user-avatar">Z</div>
+            <div class="user-chip-copy"><strong id="user-name">Loading…</strong><small id="user-email">Checking session</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="view-section active" id="view-overview">
+          <div class="hero-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR BUSINESS, IN MOTION</div>
+              <h1 id="greeting-title">Good day.</h1>
+              <p id="greeting-subtitle">Your operations, connected in one place.</p>
+            </div>
+            <div class="hero-date"><span class="date-icon">◷</span><span id="today-date">Today</span></div>
+          </div>
+
+          <div class="notice-banner" id="workspace-notice" hidden>
+            <span class="notice-symbol">i</span>
+            <span id="workspace-notice-text"></span>
+            <a href="/docs">Explore setup <span>↗</span></a>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="section-kicker">AT A GLANCE</span><h2>Business overview</h2></div>
+            <span class="live-label"><span class="status-dot"></span> DATABASE CONNECTED</span>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card metric-primary">
+              <div class="metric-top"><span class="metric-label">Total leads</span><span class="metric-icon">◎</span></div>
+              <div class="metric-value" id="metric-leads">—</div>
+              <div class="metric-foot"><span class="metric-foot-icon">↗</span> CRM records in this workspace</div>
+              <div class="metric-glow"></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Clients</span><span class="metric-icon blue">♙</span></div>
+              <div class="metric-value" id="metric-clients">—</div>
+              <div class="metric-foot">Registered client records</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Sales pipeline</span><span class="metric-icon cyan">↗</span></div>
+              <div class="metric-value metric-money" id="metric-pipeline">—</div>
+              <div class="metric-foot">Estimated opportunity value</div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span class="metric-label">Active projects</span><span class="metric-icon violet">◈</span></div>
+              <div class="metric-value" id="metric-projects">—</div>
+              <div class="metric-foot"><span id="metric-project-total">—</span> total project records</div>
+            </article>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="panel-card activity-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">WORKSPACE MOMENTUM</span><h3>Activity overview</h3></div>
+                <span class="chart-period">LAST 6 MONTHS</span>
+              </div>
+              <div class="activity-chart" id="activity-chart">
+                <div class="chart-empty">Activity will appear here as your workspace grows.</div>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot"></i> New business records</span><span class="legend-caption">Monthly totals</span></div>
+            </article>
+
+            <article class="panel-card pipeline-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">SALES INTELLIGENCE</span><h3>Opportunity stages</h3></div>
+                <span class="panel-icon">↗</span>
+              </div>
+              <div id="opportunity-chart" class="stage-chart">
+                <div class="chart-empty">No opportunity records yet.</div>
+              </div>
+              <div class="panel-footnote"><span id="opportunity-total">0</span> opportunities in this workspace</div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel-card records-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">CUSTOMER RELATIONSHIPS</span><h3>Recent leads</h3></div>
+                <button class="text-action" data-open-view="crm">View CRM <span>→</span></button>
+              </div>
+              <div id="recent-leads" class="record-list"><div class="chart-empty">Loading records…</div></div>
+            </article>
+            <article class="panel-card records-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">DELIVERY & EXECUTION</span><h3>Recent projects</h3></div>
+                <button class="text-action" data-open-view="projects">View projects <span>→</span></button>
+              </div>
+              <div id="recent-projects" class="record-list"><div class="chart-empty">Loading records…</div></div>
+            </article>
+          </div>
+
+          <div class="quick-access">
+            <div><span class="section-kicker">YOUR ECOSYSTEM</span><h3>Everything works better connected.</h3><p>Move from customer discovery to sales, delivery and growth.</p></div>
+            <div class="quick-links">
+              <button data-open-view="crm"><span>◎</span> CRM <b>↗</b></button>
+              <button data-open-view="sales"><span>↗</span> Sales <b>↗</b></button>
+              <button data-open-view="projects"><span>◈</span> Projects <b>↗</b></button>
+              <a href="/admin/about"><span>✳</span> Content studio <b>↗</b></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="view-section" id="view-crm">
+          <div class="module-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> CUSTOMER RELATIONSHIPS</div><h1>CRM workspace</h1><p>Understand your leads, clients and customer relationships.</p></div><a class="outline-action" href="/docs">Manage through API <span>↗</span></a></div>
+          <div class="module-stat-row">
+            <div class="module-stat"><span>Leads</span><strong id="crm-lead-count">—</strong></div>
+            <div class="module-stat"><span>Clients</span><strong id="crm-client-count">—</strong></div>
+            <div class="module-stat"><span>Inquiries</span><strong id="crm-inquiry-count">—</strong></div>
+          </div>
+          <article class="panel-card table-panel"><div class="panel-heading"><div><span class="section-kicker">CUSTOMER ACQUISITION</span><h3>Lead records</h3></div><input class="table-search" id="crm-search" type="search" placeholder="Search leads…"></div><div class="table-wrap"><table><thead><tr><th>Lead</th><th>Company</th><th>Email</th><th>Status</th><th>Created</th></tr></thead><tbody id="crm-table"></tbody></table></div></article>
+          <article class="panel-card table-panel"><div class="panel-heading"><div><span class="section-kicker">CUSTOMER BASE</span><h3>Client records</h3></div></div><div class="table-wrap"><table><thead><tr><th>Client</th><th>Company</th><th>Email</th><th>Status</th><th>Phone</th></tr></thead><tbody id="clients-table"></tbody></table></div></article>
+        </section>
+
+        <section class="view-section" id="view-sales">
+          <div class="module-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REVENUE & OPPORTUNITY</div><h1>Sales workspace</h1><p>Track opportunities and understand your quotation activity.</p></div><a class="outline-action" href="/docs">Sales API <span>↗</span></a></div>
+          <div class="module-stat-row">
+            <div class="module-stat"><span>Opportunities</span><strong id="sales-opportunity-count">—</strong></div>
+            <div class="module-stat"><span>Pipeline value</span><strong id="sales-pipeline-value">—</strong></div>
+            <div class="module-stat"><span>Quotations</span><strong id="sales-quotation-count">—</strong></div>
+            <div class="module-stat"><span>Quoted value</span><strong id="sales-quoted-value">—</strong></div>
+          </div>
+          <article class="panel-card table-panel"><div class="panel-heading"><div><span class="section-kicker">OPPORTUNITY MANAGEMENT</span><h3>Sales opportunities</h3></div><input class="table-search" id="sales-search" type="search" placeholder="Search opportunities…"></div><div class="table-wrap"><table><thead><tr><th>Opportunity</th><th>Stage</th><th>Estimated value</th><th>Probability</th><th>Expected close</th></tr></thead><tbody id="sales-table"></tbody></table></div></article>
+        </section>
+
+        <section class="view-section" id="view-projects">
+          <div class="module-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DELIVERY & EXECUTION</div><h1>Projects workspace</h1><p>Monitor project portfolios, ownership, budgets and delivery status.</p></div><a class="outline-action" href="/docs">Projects API <span>↗</span></a></div>
+          <div class="module-stat-row">
+            <div class="module-stat"><span>Total projects</span><strong id="project-total-count">—</strong></div>
+            <div class="module-stat"><span>Active projects</span><strong id="project-active-count">—</strong></div>
+          </div>
+          <article class="panel-card table-panel"><div class="panel-heading"><div><span class="section-kicker">PROJECT PORTFOLIO</span><h3>Project records</h3></div><input class="table-search" id="project-search" type="search" placeholder="Search projects…"></div><div class="table-wrap"><table><thead><tr><th>Project</th><th>Code</th><th>Status</th><th>Budget</th><th>Target completion</th></tr></thead><tbody id="projects-table"></tbody></table></div></article>
+        </section>
+
+        <section class="view-section" id="view-organizations">
+          <div class="module-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PEOPLE & STRUCTURE</div><h1>Organizations</h1><p>View the organizations connected to your account and your membership.</p></div><a class="outline-action" href="/docs">Organization API <span>↗</span></a></div>
+          <div id="organization-cards" class="organization-grid"></div>
+        </section>
+
+        <section class="view-section" id="view-services">
+          <div class="module-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> WHAT YOU DELIVER</div><h1>Services catalogue</h1><p>Your service catalogue and business divisions.</p></div><a class="outline-action" href="/docs">Services API <span>↗</span></a></div>
+          <div class="module-stat-row"><div class="module-stat"><span>Active catalogue services</span><strong id="service-count">—</strong></div></div>
+          <article class="panel-card service-intro"><div class="service-symbol">◇</div><div><h3>One connected service catalogue.</h3><p>Your active services are counted from the existing catalogue. Use the API explorer to create, update and manage service records through the existing authenticated service endpoints.</p><a href="/docs">Open service management endpoints <span>↗</span></a></div></article>
+        </section>
+
+        <footer class="page-footer"><span>© 2026 ZAPTRUV AUTOMATION TECH</span><span>DISCOVER. BUILD. AUTOMATE. CONNECT.</span><span id="last-updated">Waiting for data</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/assets/js/dashboard.js" defer></script>
+
+<section id="team-management-panel" style="
+margin:24px 0;
+padding:24px;
+border:1px solid #dbe5f2;
+border-radius:18px;
+background:#ffffff;
+color:#14243b;
+">
+  <div style="display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;">
+    <div>
+      <h2 style="margin:0 0 6px;">Team Management</h2>
+      <p style="color:#64748b;margin:0;">
+        Manage departments and organization staff.
+      </p>
+    </div>
+    <button id="team-refresh" type="button">Refresh team</button>
+  </div>
+
+  <p id="team-status" role="status"></p>
+
+  <div id="team-content" hidden>
+    <div style="display:grid;grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0;">
+
+      <form id="department-form" style="
+      background:#f1f5f9;padding:18px;border-radius:12px;">
+        <h3>Create department</h3>
+        <input name="name" placeholder="Department name" required>
+        <input name="code" placeholder="Department code" required>
+        <button type="submit">Create department</button>
+      </form>
+
+      <form id="staff-form" style="
+      background:#f1f5f9;padding:18px;border-radius:12px;">
+        <h3>Add staff member</h3>
+        <input name="email" type="email"
+          placeholder="Registered account email" required>
+        <select name="department_id" id="staff-department">
+          <option value="">No department</option>
+        </select>
+        <button type="submit">Add staff</button>
+      </form>
+
+    </div>
+
+    <h3>Departments</h3>
+    <div id="team-departments"></div>
+
+    <h3>Organization members</h3>
+    <div id="team-members"></div>
+  </div>
+</section>
+
+<style>
+#team-management-panel input,
+#team-management-panel select {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  padding:11px;
+  margin:8px 0;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  background:white;
+  color:#14243b;
+}
+#team-management-panel button {
+  background:#0756b5;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:10px 15px;
+  cursor:pointer;
+}
+#team-management-panel button:disabled {
+  opacity:.55;
+  cursor:wait;
+}
+.team-record {
+  padding:12px;
+  margin:8px 0;
+  border:1px solid #dbe5f2;
+  border-radius:10px;
+  overflow-wrap:anywhere;
+}
+</style>
+
+<script src="/static/assets/js/team-management.js"></script>
+</body>
+</html>

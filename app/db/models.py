@@ -15,3 +15,5 @@ from app.modules.sales import models as sales_models  # noqa: F401, E402
 
 
 from app.modules.projects import models as project_models  # noqa: F401, E402
+
+from app.modules.about_cms import models as about_models  # noqa: F401

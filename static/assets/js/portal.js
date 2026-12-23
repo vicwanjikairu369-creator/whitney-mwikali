@@ -39,6 +39,25 @@
     return data;
   }
 
+  async function routeToAuthorizedWorkspace() {
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    if (!token) {
+      location.replace("/login");
+      return;
+    }
+
+    const response = await fetch("/api/v1/workspace/destination", {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || !result.destination) {
+      throw new Error(result.detail || "Your workspace could not be identified.");
+    }
+
+    location.assign(result.destination);
+  }
+
   function readTokenFromGoogleRedirect() {
     if (!location.hash.includes("access_token=")) return;
     const params = new URLSearchParams(location.hash.slice(1));
@@ -46,7 +65,7 @@
     if (token) {
       sessionStorage.setItem(TOKEN_KEY, token);
       history.replaceState(null, "", location.pathname + location.search);
-      location.assign("/onboarding");
+      routeToAuthorizedWorkspace().catch(error => showMessage(error.message, true));
     }
   }
 
@@ -75,7 +94,7 @@
           });
 
           sessionStorage.setItem(TOKEN_KEY, result.access_token);
-          location.assign("/onboarding");
+          await routeToAuthorizedWorkspace();
           return;
         }
 
@@ -93,8 +112,54 @@
               password,
             }),
           });
-          showMessage(result.message);
+          const email = String(values.get("email") || "").trim();
           form.reset();
+          form.hidden = true;
+
+          const notice = document.getElementById("message");
+          if (notice) notice.hidden = true;
+
+          const screen = document.createElement("section");
+          screen.className = "account-result";
+          screen.setAttribute("role", "status");
+          screen.setAttribute("aria-live", "polite");
+
+          const symbol = document.createElement("div");
+          symbol.className = "account-result-icon";
+          symbol.textContent = "✉";
+
+          const heading = document.createElement("h2");
+          heading.textContent = "Check your email";
+
+          const description = document.createElement("p");
+          description.textContent = result.message ||
+            "If your account can be registered, verification instructions will be sent.";
+
+          const address = document.createElement("p");
+          address.className = "account-result-email";
+          address.textContent = email;
+
+          const next = document.createElement("p");
+          next.textContent =
+            "Open the verification link in your email, then return to sign in.";
+
+          const signin = document.createElement("a");
+          signin.href = "/login";
+          signin.className = "btn account-result-button";
+          signin.textContent = "Continue to sign in";
+
+          const retry = document.createElement("button");
+          retry.type = "button";
+          retry.className = "account-result-secondary";
+          retry.textContent = "Back to registration";
+          retry.addEventListener("click", () => {
+            screen.remove();
+            form.hidden = false;
+            if (notice) notice.hidden = false;
+          });
+
+          screen.append(symbol, heading, address, description, next, signin, retry);
+          form.after(screen);
           return;
         }
 
@@ -134,10 +199,34 @@
   }
 
   const verifyToken = new URLSearchParams(location.search).get("token");
-  if (location.pathname === "/verify-email" && verifyToken) {
-    request(`/verify?token=${encodeURIComponent(verifyToken)}`)
-      .then(() => location.assign("/login?verified=1"))
-      .catch((error) => showMessage(error.message, true));
+
+  if (location.pathname === "/verify-email") {
+    const message = document.getElementById("message");
+
+    function verificationFailure() {
+      showMessage(
+        "This verification link is invalid, expired or has already been used. " +
+        "Please return to sign in or contact support.",
+        true
+      );
+      if (message) {
+        message.setAttribute("role", "alert");
+        message.setAttribute("aria-live", "assertive");
+      }
+    }
+
+    if (!verifyToken) {
+      verificationFailure();
+    } else {
+      showMessage("Verifying your email address…");
+
+      request(`/verify?token=${encodeURIComponent(verifyToken)}`)
+        .then(() => {
+          showMessage("Email verified successfully.");
+          location.replace("/login?verified=1");
+        })
+        .catch(verificationFailure);
+    }
   }
 
   if (location.pathname === "/login" &&

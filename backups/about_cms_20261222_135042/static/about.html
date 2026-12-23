@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover ZAPTRUV Automation Tech, our mission, vision, services and journey.">
+<title>About Us | ZAPTRUV Automation Tech</title>
+
+<style>
+:root{
+ --navy:#07162e;
+ --navy2:#102849;
+ --blue:#1769ff;
+ --cyan:#50caff;
+ --white:#fff;
+ --muted:#aabbd2;
+ --ink:#13243b;
+ --light:#f2f6fc;
+ --border:#dce5f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--ink);
+ background:#fff;
+ line-height:1.65;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1180px,92%);margin:auto}
+header{
+ position:sticky;top:0;z-index:100;
+ background:rgba(7,22,46,.97);
+ color:white;
+ border-bottom:1px solid #28415f;
+}
+.nav{
+ display:flex;align-items:center;justify-content:space-between;
+ min-height:76px;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px;line-height:1.1}
+.logo{
+ width:43px;height:43px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#1769ff,#49caff);
+ border-radius:12px;font-weight:900;font-size:28px;color:white;
+}
+.brand strong{font-size:23px;letter-spacing:1px}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#a9c9ff}
+.links{display:flex;align-items:center;gap:19px;font-size:14px}
+.links a:hover,.links a[aria-current]{color:#75c9ff}
+.menu{
+ display:none;background:transparent;color:white;
+ border:1px solid #49617f;border-radius:8px;padding:7px 12px;
+}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:12px 23px;border-radius:9px;font-weight:700;
+ border:1px solid transparent;transition:transform .2s,background .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--blue);color:white}
+.outline{border-color:#7891b2;color:white}
+.darkbtn{background:var(--navy);color:white}
+.hero{
+ position:relative;overflow:hidden;color:white;
+ background:radial-gradient(ellipse at 80% 40%,#163e73 0%,#0b203e 42%,#07162e 80%);
+ min-height:520px;display:flex;align-items:center;
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.15fr .85fr;
+ align-items:center;gap:30px;padding:75px 0;
+}
+.eyebrow{
+ color:#72c8ff;font-size:12px;font-weight:800;
+ letter-spacing:2.5px;text-transform:uppercase;
+}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-2.5px;margin:16px 0 22px}
+h1 span{color:#62baff}
+.hero p{font-size:19px;color:#d0ddef;max-width:640px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.visual{
+ position:relative;aspect-ratio:1;
+ display:grid;place-items:center;
+}
+.orbit{
+ position:absolute;border:1px solid rgba(90,177,255,.42);
+ border-radius:50%;width:85%;height:85%;
+ animation:orbit 6s linear infinite;
+ box-shadow:0 0 35px #1474ff22,inset 0 0 35px #1474ff22;
+}
+.orbit:before{
+ content:"";position:absolute;top:4%;left:20%;
+ width:12px;height:12px;border-radius:50%;
+ background:#70d5ff;box-shadow:0 0 18px #60caff;
+}
+.orbit.two{width:67%;height:67%;animation-direction:reverse;animation-duration:9s}
+.orbit.three{width:48%;height:48%;animation-duration:12s}
+.core{
+ width:32%;aspect-ratio:1;border-radius:25%;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#1468ff,#53c6ff);
+ box-shadow:0 0 55px #2484ff88;
+ font-size:clamp(36px,6vw,75px);font-weight:900;
+ animation:pulse 6s ease-in-out infinite;
+}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 80px #2484ff99}}
+section{padding:76px 0;scroll-margin-top:80px}
+.alt{background:var(--light)}
+.section-label{
+ color:#1769ff;font-size:12px;font-weight:800;
+ letter-spacing:2px;text-transform:uppercase;margin-bottom:9px;
+}
+h2{font-size:clamp(29px,4vw,46px);line-height:1.18;letter-spacing:-1.3px;margin-bottom:16px}
+h3{font-size:22px;line-height:1.3;margin-bottom:10px}
+.lead{color:#52657d;font-size:18px;max-width:800px}
+.cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:20px;margin-top:30px;
+}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;padding:27px;
+ box-shadow:0 5px 20px rgba(15,42,75,.045);
+}
+.card p{color:#52657d;margin-bottom:0}
+.number{
+ display:inline-grid;place-items:center;
+ width:42px;height:42px;background:#e7f0ff;
+ color:#1769ff;border-radius:12px;
+ font-weight:800;margin-bottom:18px;
+}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:30px}
+.story{
+ border-left:4px solid var(--blue);
+ padding:8px 0 8px 22px;margin:22px 0;
+}
+.story p{color:#52657d}
+.dark{
+ background:linear-gradient(120deg,#07162e,#12365e);
+ color:white;
+}
+.dark .lead,.dark p{color:#c3d3e8}
+.dark .section-label{color:#72c8ff}
+footer{background:#061225;color:#c4d3e8;padding:40px 0 20px}
+.footer-grid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+footer a:hover{text-decoration:underline}
+.copyright{border-top:1px solid #2a3c55;margin-top:25px;padding-top:15px;font-size:13px}
+@media(max-width:900px){
+ .menu{display:block}
+ .links{
+ display:none;position:absolute;top:76px;left:0;right:0;
+ background:#07162e;padding:20px 4%;flex-direction:column;
+ align-items:stretch;gap:0;border-bottom:1px solid #28415f;
+ }
+ .links.open{display:flex}
+ .links a{padding:11px}
+ .hero-grid{grid-template-columns:1fr}
+ .visual{max-width:300px;margin:auto;width:100%}
+ .hero-grid{padding:50px 0 30px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .cards,.split{grid-template-columns:1fr}
+ section{padding:48px 0}
+ .hero p{font-size:16px}
+ .brand strong{font-size:19px}
+ .brand small{font-size:8px}
+ .visual{max-width:220px}
+ .btn{padding:11px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+ animation:none!important;scroll-behavior:auto!important;
+ transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<header>
+ <nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="/">
+   <span class="logo">Z</span>
+   <span><strong>ZAPTRUV</strong><small>AUTOMATION TECH</small></span>
+  </a>
+  <button class="menu" id="menu" aria-expanded="false"
+   aria-controls="links">☰ Menu</button>
+  <div class="links" id="links">
+   <a href="/#home">Home</a>
+   <a href="/#services">Services</a>
+   <a href="/about" aria-current="page">About</a>
+   <a href="/#process">Process</a>
+   <a href="/#portfolio">Portfolio</a>
+   <a href="/#contact">Contact</a>
+   <a href="/login">Sign in</a>
+   <a class="btn primary" href="/register">Create account</a>
+  </div>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">About ZAPTRUV Automation Tech</div>
+   <h1>From Dream<br>to <span>Reality.</span></h1>
+   <p>We believe ideas can become meaningful solutions through
+   creativity, technology, automation and collaboration.</p>
+   <div class="actions">
+    <a class="btn primary" href="/#services">Explore services</a>
+    <a class="btn outline" href="#journey">Our journey</a>
+   </div>
+  </div>
+  <div class="visual" aria-hidden="true">
+   <div class="orbit"></div>
+   <div class="orbit two"></div>
+   <div class="orbit three"></div>
+   <div class="core">Z</div>
+  </div>
+ </div>
+</section>
+
+<section id="identity">
+ <div class="container">
+  <div class="section-label">Who we are</div>
+  <h2>Technology with purpose</h2>
+  <p class="lead">ZAPTRUV Automation Tech is built around
+  discovering opportunities, developing digital solutions,
+  automating processes and connecting people with technology.</p>
+
+  <div class="split">
+   <article class="card">
+    <div class="number">01</div>
+    <h3>Our mission</h3>
+    <p>To transform ideas and business challenges into practical,
+    accessible and reliable digital solutions.</p>
+   </article>
+   <article class="card">
+    <div class="number">02</div>
+    <h3>Our vision</h3>
+    <p>To build a technology ecosystem where innovation,
+    automation and collaboration create lasting opportunities.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="values">
+ <div class="container">
+  <div class="section-label">Our foundation</div>
+  <h2>What guides us</h2>
+  <div class="cards">
+   <article class="card">
+    <div class="number">01</div>
+    <h3>Discover</h3>
+    <p>Understand the challenge before designing the solution.</p>
+   </article>
+   <article class="card">
+    <div class="number">02</div>
+    <h3>Build</h3>
+    <p>Develop practical systems with quality and purpose.</p>
+   </article>
+   <article class="card">
+    <div class="number">03</div>
+    <h3>Automate</h3>
+    <p>Reduce repetitive work through intelligent workflows.</p>
+   </article>
+   <article class="card">
+    <div class="number">04</div>
+    <h3>Connect</h3>
+    <p>Bring people, businesses and digital tools together.</p>
+   </article>
+   <article class="card">
+    <div class="number">05</div>
+    <h3>Integrity</h3>
+    <p>Prioritize transparency, responsibility and trust.</p>
+   </article>
+   <article class="card">
+    <div class="number">06</div>
+    <h3>Growth</h3>
+    <p>Keep learning, improving and adapting to new needs.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="journey">
+ <div class="container">
+  <div class="section-label">Our journey</div>
+  <h2>Every solution starts with an idea</h2>
+  <p class="lead">Our approach connects the initial vision
+  with the practical steps needed to bring it to life.</p>
+
+  <div class="story">
+   <h3>01 — The idea</h3>
+   <p>Identify a problem, opportunity or business need.</p>
+  </div>
+  <div class="story">
+   <h3>02 — The discovery</h3>
+   <p>Understand the users, requirements and desired outcomes.</p>
+  </div>
+  <div class="story">
+   <h3>03 — The build</h3>
+   <p>Design, develop, test and refine the solution.</p>
+  </div>
+  <div class="story">
+   <h3>04 — The reality</h3>
+   <p>Deliver the system and improve it through feedback.</p>
+  </div>
+ </div>
+</section>
+
+<section class="alt" id="stories">
+ <div class="container">
+  <div class="section-label">Business stories</div>
+  <h2>Solutions in action</h2>
+  <p class="lead">Illustrative examples of the challenges
+  our technology approach is designed to address.</p>
+
+  <div class="cards">
+   <article class="card">
+    <h3>Customer management</h3>
+    <p>A growing business needs one place to manage
+    leads, clients and follow-ups.</p>
+   </article>
+   <article class="card">
+    <h3>Workflow automation</h3>
+    <p>Repetitive administrative tasks can be organized
+    into automated, trackable processes.</p>
+   </article>
+   <article class="card">
+    <h3>Digital presence</h3>
+    <p>A business can establish a professional website
+    that connects customers with its services.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="creator">
+ <div class="container">
+  <div class="section-label">The creator</div>
+  <h2>The vision behind ZAPTRUV</h2>
+  <p class="lead">ZAPTRUV Automation Tech represents a
+  vision of using technology to solve real problems,
+  create opportunities and build meaningful digital systems.</p>
+  <div class="card" style="margin-top:24px">
+   <h3>Discover. Build. Automate. Connect.</h3>
+   <p>This philosophy guides the development of our
+   services, platforms and future innovations.</p>
+  </div>
+ </div>
+</section>
+
+<section class="dark" id="next">
+ <div class="container">
+  <div class="section-label">Start your journey</div>
+  <h2>Let's build something meaningful.</h2>
+  <p class="lead">Explore our services, contact us about
+  your project or create an account to access the platform.</p>
+  <div class="actions">
+   <a class="btn primary" href="/#contact">Contact us</a>
+   <a class="btn outline" href="/register">Create account</a>
+   <a class="btn outline" href="/login">Sign in</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <strong>ZAPTRUV Automation Tech</strong>
+    <p>Discover. Build. Automate. Connect.</p>
+   </div>
+   <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms &amp; Conditions</a>
+    <a href="/cookies">Cookies</a>
+    <a href="/forgot-password">Forgot password</a>
+   </div>
+  </div>
+  <div class="copyright">
+   &copy; <span id="year"></span> ZAPTRUV Automation Tech.
+  </div>
+ </div>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const links = document.getElementById("links");
+function closeMenu(){
+ links.classList.remove("open");
+ menu.setAttribute("aria-expanded","false");
+}
+menu.addEventListener("click",()=>{
+ const open=links.classList.toggle("open");
+ menu.setAttribute("aria-expanded",String(open));
+});
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeMenu();
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

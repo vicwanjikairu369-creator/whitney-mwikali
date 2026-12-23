@@ -1,0 +1,25 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id), token=sessionStorage.getItem('zaptruv_session_token');
+if(!token){location.replace('/login');return;}
+const kinds={media:['active','archived'],tasks:['todo','in_progress','done','cancelled'],finance:['draft','recorded','void'],services:['draft','active','inactive']};
+let orgs=[],kind='media',editing=null,rows=[];const f=$('form');
+const msg=s=>$('message').textContent=s;
+async function api(path,opts={}){let r=await fetch('/api/v1/operations'+path,{...opts,headers:{Authorization:'Bearer '+token,...opts.headers}});if(r.status===401){location.replace('/login');throw Error('Session expired');}let b=await r.json();if(!r.ok)throw Error(typeof b.detail==='string'?b.detail:'Request failed');return b;}
+const current=()=>orgs.find(o=>String(o.id)===$('org').value);
+const path=()=>'/'+current().id+'/'+kind;
+function field(n){return f.elements.namedItem(n)}
+function reset(){editing=null;f.reset();$('formtitle').textContent='New record';field('status').replaceChildren(...kinds[kind].map(s=>new Option(s,s)));}
+function tabs(){let o=current();if(!o)return;if(!o.manager)kind='tasks';$('tabs').replaceChildren();for(let k of Object.keys(kinds)){if(!o.manager&&k!=='tasks')continue;let b=document.createElement('button');b.textContent=k[0].toUpperCase()+k.slice(1);b.className=k===kind?'active':'';b.onclick=()=>{kind=k;render()};$('tabs').append(b);}}
+function render(){tabs();reset();let manager=current().manager;$('editor').hidden=!manager;for(let [id,show] of Object.entries({amountlabel:['finance','services'].includes(kind),currencylabel:['finance','services'].includes(kind),directionlabel:kind==='finance',assigneelabel:kind==='tasks',duelabel:kind==='tasks',urllabel:kind==='media',uploadbox:kind==='media'}))$(id).hidden=!show;load();}
+function edit(r){editing=r.id;for(let n of ['title','description','status','amount','currency','direction','assignee','due_date','url'])field(n).value=r[n]??'';$('formtitle').textContent='Edit record #'+r.id;$('editor').scrollIntoView();}
+function payload(r){let p={};for(let n of ['title','description','status','amount','currency','direction','assignee','due_date','url'])p[n]=r[n];return p;}
+async function load(){let p=path();try{let data=await api(p);if(p!==path())return;rows=data;$('records').replaceChildren();$('listtitle').textContent=kind+' records';$('total').textContent=data.length+' records';if(kind==='finance'){let totals={};for(let r of data.filter(x=>x.status==='recorded')){let t=totals[r.currency]??={income:0,expense:0};t[r.direction]+=Number(r.amount);}for(let [c,t] of Object.entries(totals))$('total').textContent+=' · '+c+' income '+t.income.toFixed(2)+' / expenses '+t.expense.toFixed(2)+' / net '+(t.income-t.expense).toFixed(2);}
+for(let r of data){let a=document.createElement('article'),h=document.createElement('strong');h.textContent=r.title+' · '+r.status;a.append(h);let d=document.createElement('p');d.textContent=r.description;a.append(d);let s=document.createElement('small');s.textContent=kind==='tasks'?'Assignee: '+(r.assignee??'unassigned')+' · Due: '+(r.due_date||'—'):['finance','services'].includes(kind)?r.currency+' '+r.amount+(kind==='finance'?' · '+r.direction:''):'';a.append(s);
+if(kind==='media'&&/^https?:\/\//i.test(r.url)){let img=document.createElement('img');img.src=r.url;img.alt=r.title;a.append(document.createElement('br'),img);}
+let actions=document.createElement('div');actions.className='actions';if(current().manager){let b=document.createElement('button');b.textContent='Edit';b.onclick=()=>edit(r);actions.append(b);}else if(kind==='tasks'){let sel=document.createElement('select');sel.replaceChildren(...kinds.tasks.map(s=>new Option(s,s)));sel.value=r.status;let b=document.createElement('button');b.textContent='Update status';b.onclick=async()=>{try{await api(p+'/'+r.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload(r),status:sel.value})});msg('Status updated');load();}catch(e){msg(e.message)}};actions.append(sel,b);}a.append(actions);$('records').append(a);}
+}catch(e){msg(e.message)}}
+f.onsubmit=async e=>{e.preventDefault();let p=Object.fromEntries(new FormData(f));p.assignee=p.assignee?Number(p.assignee):null;try{await api(path()+(editing?'/'+editing:''),{method:editing?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});msg('Saved');reset();load();}catch(e){msg(e.message)}};
+$('cancel').onclick=reset;$('upload').onclick=async()=>{let file=$('file').files[0];if(!file)return;try{let r=await api('/'+current().id+'/media/upload',{method:'POST',headers:{'Content-Type':file.type},body:file});field('url').value=r.url;msg('Uploaded. Save the record to add it to the library.');}catch(e){msg(e.message)}};
+$('org').onchange=render;
+(async()=>{try{orgs=await api('/organizations');$('org').replaceChildren(...orgs.map(o=>new Option(o.name,o.id)));if(!orgs.length){msg('No active organization membership.');$('editor').hidden=true;return;}kind=current().manager?'media':'tasks';render();}catch(e){msg(e.message)}})();
+})();

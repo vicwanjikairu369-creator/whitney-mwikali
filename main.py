@@ -14,6 +14,8 @@ from app.modules.sales.router import router as sales_router
 from app.modules.sales.quotations import router as quotations_router
 from app.modules.projects.router import router as projects_router
 from app.modules.organizations.router import router as organizations_router
+from app.modules.dashboard.router import router as dashboard_router
+from app.modules.workspaces.router import router as workspace_router
 
 BASE_DIR = Path(__file__).resolve().parent
 FRONTEND = BASE_DIR / "static"
@@ -39,11 +41,23 @@ app.include_router(sales_router, prefix="/api/v1")
 app.include_router(quotations_router, prefix="/api/v1")
 app.include_router(projects_router, prefix="/api/v1")
 app.include_router(organizations_router, prefix="/api/v1")
+app.include_router(dashboard_router, prefix="/api/v1")
+app.include_router(workspace_router, prefix="/api/v1")
 
 
 @app.get("/login", include_in_schema=False)
 def login_page():
     return FileResponse(FRONTEND / "login.html")
+
+
+@app.get("/portal", include_in_schema=False)
+def customer_portal_page():
+    return FileResponse(FRONTEND / "portal.html")
+
+
+@app.get("/staff", include_in_schema=False)
+def staff_portal_page():
+    return FileResponse(FRONTEND / "staff.html")
 
 
 @app.get("/dashboard", include_in_schema=False)
@@ -103,3 +117,48 @@ def page_terms():
 @app.get("/cookies", include_in_schema=False)
 def page_cookies():
     return FileResponse(FRONTEND / "cookies.html")
+
+
+@app.get("/about", include_in_schema=False)
+def public_about_page():
+    from pathlib import Path
+    from fastapi.responses import FileResponse
+    return FileResponse(
+        Path(__file__).resolve().parent / "static" / "about.html"
+    )
+
+from app.modules.about_cms.router import router as about_router
+app.include_router(about_router, prefix="/api/v1")
+
+@app.get("/admin/about", include_in_schema=False)
+def about_admin_page():
+    return FileResponse(FRONTEND / "about-admin.html")
+
+
+from app.modules.management.router import router as management_router
+app.include_router(management_router, prefix="/api/v1")
+
+
+# ZAPTRUV TEAM MANAGEMENT
+from app.modules.team.router import router as team_router
+app.include_router(team_router)
+
+# Portfolio CMS integration
+from app.modules.portfolio_cms.router import router as portfolio_router
+app.include_router(portfolio_router, prefix="/api/v1")
+
+@app.get("/admin/portfolio", include_in_schema=False)
+def portfolio_admin_page():
+    return FileResponse(FRONTEND / "portfolio-admin.html")
+
+@app.get("/portfolio/mr-kairu", include_in_schema=False)
+def portfolio_public_page():
+    return FileResponse(FRONTEND / "portfolio-mr-kairu.html")
+
+# Business operations
+from app.modules.operations.router import router as operations_router
+app.include_router(operations_router, prefix="/api/v1")
+
+@app.get("/operations", include_in_schema=False)
+def operations_page():
+    return FileResponse(FRONTEND / "operations.html")

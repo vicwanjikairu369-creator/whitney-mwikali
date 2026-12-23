@@ -1,0 +1,33 @@
+.signup-prompt {
+  text-align: center;
+  padding: 20px;
+  color: #c6d4e7;
+}
+
+.signup-prompt p {
+  margin: 0 0 10px;
+}
+
+.signup-button {
+  display: inline-block;
+  width: auto;
+  min-width: 210px;
+  padding: 13px 24px;
+  border-radius: 10px;
+  background: #1677ff;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signup-button:hover {
+  background: #0866e5;
+  color: white;
+  text-decoration: none;
+}
+
+.signup-login {
+  display: inline-block;
+  margin-left: 12px;
+  color: #72aaff;
+}
